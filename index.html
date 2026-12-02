@@ -1,0 +1,1858 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+    <title>نمونه اولیه بازطراحی کیوردچی | ابزار سئو و هوش مصنوعی</title>
+    <meta name="description" content="نمونه اولیه بصری بازطراحی صفحه اصلی کیوردچی: تحقیق کلمات کلیدی فارسی، پایش بک‌لینک لینک‌واچ، AI برند مانیتور، تولید محتوای هوشمند و اتصال MCP." />
+    <link href="prototype/img/logo/favicon.png" rel="icon" type="image/png" />
+
+    <!-- تنظیم آنی تم قبل از بارگذاری استایل‌ها برای جلوگیری از پرش نور -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('ds-theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') {
+                t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+
+    <link href="prototype/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="prototype/css/all.min.css" rel="stylesheet" />
+    <link href="prototype/css/ds.css" rel="stylesheet" />
+    <link href="prototype/css/ajebhom-actor.css" rel="stylesheet" />
+    <link href="prototype/css/ajb-say.css" rel="stylesheet" />
+    <link href="prototype/css/home.css" rel="stylesheet" />
+    <link href="prototype/css/hero-tree.css" rel="stylesheet" />
+    <link href="prototype/css/hero-robot.css" rel="stylesheet" />
+    <link href="prototype/css/hero-tour.css" rel="stylesheet" />
+    <link href="prototype/css/home-bot.css" rel="stylesheet" />
+    <link href="prototype/css/prototype-extra.css" rel="stylesheet" />
+</head>
+<body class="ds" data-ds-nav="home">
+
+<!-- ==================== نوار ایزوله نمونه اولیه (خارج از Layout اصلی) ==================== -->
+<div class="kc-proto-bar" role="region" aria-label="وضعیت نمونه اولیه">
+    <div class="kc-proto-bar-info">
+        <span class="kc-proto-badge"><i class="fas fa-flask"></i> نمونه اولیه بصری — فاز ۱</span>
+        <span>مسیر اختصاصی <code class="ds-mono" dir="ltr">/prototype</code> بدون تغییر در Layout، دیتابیس و صفحات فعال سایت</span>
+    </div>
+    <div class="kc-proto-bar-actions">
+        <button type="button" class="kc-proto-btn" data-kc-tour><i class="fas fa-route"></i> اجرای تور راهنما</button>
+        <button type="button" class="kc-proto-btn" data-ds-theme><i class="fas fa-adjust"></i> تغییر تم روشن/تاریک</button>
+    </div>
+</div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="ds-header" id="top">
+    <div class="ds-container ds-header-row">
+        <a class="ds-logo" href="#top" aria-label="کیوردچی">
+            <img class="ds-day" src="prototype/img/logo/logo-day.svg" alt="کیوردچی" />
+            <img class="ds-night" src="prototype/img/logo/logo-night.svg" alt="کیوردچی" />
+        </a>
+
+        <ul class="ds-nav">
+            <li><a class="ds-nav-link" data-nav="home" href="#top">خانه</a></li>
+            <li>
+                <button type="button" class="ds-nav-link" data-nav="services" aria-haspopup="true">
+                    سرویس‌های سئو و AI <span class="ds-badge-new">جدید</span> <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="ds-menu">
+                    <a href="#AiSuite"><i class="fas fa-link"></i> لینک‌واچ (پایش بک‌لینک)</a>
+                    <a href="#AiSuite"><i class="fas fa-robot"></i> AI برند مانیتور (GEO)</a>
+                    <a href="#AiSuite"><i class="fas fa-chart-line"></i> نمونه گزارش برند مانیتور</a>
+                    <a href="#AiSuite"><i class="fas fa-plug"></i> اتصال MCP به Claude و ChatGPT</a>
+                    <a href="#AiSuite"><i class="fas fa-project-diagram"></i> نقشه محتوا (Xmind)</a>
+                </div>
+            </li>
+            <li>
+                <button type="button" class="ds-nav-link" data-nav="content" aria-haspopup="true">
+                    تولید محتوا <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="ds-menu">
+                    <a href="#AiSuite"><i class="fas fa-pen-nib"></i> تولید محتوای هوشمند SEO</a>
+                    <a href="#AiSuite"><i class="fas fa-newspaper"></i> تولید خبر هوشمند</a>
+                </div>
+            </li>
+            <li>
+                <button type="button" class="ds-nav-link" data-nav="free" aria-haspopup="true">
+                    ابزارهای رایگان و ترند <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="ds-menu">
+                    <div class="ds-menu-label">ابزارهای رایگان</div>
+                    <a href="#FreeTools"><i class="fas fa-tachometer-alt"></i> آنالیز سئوی سایت</a>
+                    <a href="#FreeTools"><i class="fas fa-broadcast-tower"></i> رادار الگوریتم گوگل</a>
+                    <div class="ds-menu-label">ترندهای لحظه‌ای بازار</div>
+                    <a href="#FreeTools"><i class="fas fa-fire"></i> ترند گوگل ایران</a>
+                    <a href="#FreeTools"><i class="fas fa-shopping-bag"></i> ترند دیجی‌کالا</a>
+                    <a href="#FreeTools"><i class="fas fa-store"></i> ترند باسلام</a>
+                    <a href="#FreeTools"><i class="fas fa-tags"></i> ترند ترب</a>
+                </div>
+            </li>
+            <li><a class="ds-nav-link" data-nav="pricing" href="#Pricing">تعرفه‌ها</a></li>
+        </ul>
+
+        <div class="ds-header-end">
+            <button type="button" class="ds-icon-btn" data-ds-theme aria-label="تغییر تم روشن و تاریک" title="تغییر تم روشن و تاریک">
+                <i class="fas fa-moon ds-day"></i>
+                <i class="fas fa-sun ds-night"></i>
+            </button>
+            <a class="ds-btn ds-btn-ghost ds-btn-sm" href="#Pricing" data-kc-title="ورود به حساب کاربری" data-kc-info="در نسخه نهایی، دکمه ورود به صفحه /Authenticate متصل می‌شود تا با شماره موبایل یا ایمیل وارد پنل شوید.">ورود</a>
+            <a class="ds-btn ds-btn-primary ds-btn-sm" href="#Pricing" data-kc-title="شروع رایگان با ۳ روز اشتراک هدیه" data-kc-info="در نسخه نهایی، ثبت‌نام مهمان بسته ۳ روزه هدیه و ۳ جستجوی روزانه رایگان را فعال می‌کند (/Authenticate).">شروع رایگان</a>
+            <button type="button" class="ds-burger" data-bs-toggle="offcanvas" data-bs-target="#mobile-menu"
+                    aria-controls="mobile-menu" aria-label="باز کردن منو">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="offcanvas offcanvas-end ds-drawer" tabindex="-1" id="mobile-menu" aria-label="منوی موبایل">
+    <div class="offcanvas-header">
+        <img class="ds-day" src="prototype/img/logo/logo-day.svg" alt="کیوردچی" style="height:30px" />
+        <img class="ds-night" src="prototype/img/logo/logo-night.svg" alt="کیوردچی" style="height:30px" />
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="بستن"></button>
+    </div>
+    <ul class="ds-drawer-nav">
+        <li><a data-nav="home" href="#top" data-bs-dismiss="offcanvas">خانه</a></li>
+        <li class="ds-drawer-label">سرویس‌های سئو و AI</li>
+        <li class="ds-drawer-sub"><a href="#AiSuite" data-bs-dismiss="offcanvas">لینک‌واچ (پایش بک‌لینک)</a></li>
+        <li class="ds-drawer-sub"><a href="#AiSuite" data-bs-dismiss="offcanvas">AI برند مانیتور (GEO)</a></li>
+        <li class="ds-drawer-sub"><a href="#AiSuite" data-bs-dismiss="offcanvas">اتصال MCP به Claude و ChatGPT</a></li>
+        <li class="ds-drawer-sub"><a href="#AiSuite" data-bs-dismiss="offcanvas">نقشه محتوا (Xmind)</a></li>
+        <li class="ds-drawer-label">تولید محتوا</li>
+        <li class="ds-drawer-sub"><a href="#AiSuite" data-bs-dismiss="offcanvas">تولید محتوای هوشمند SEO</a></li>
+        <li class="ds-drawer-sub"><a href="#AiSuite" data-bs-dismiss="offcanvas">تولید خبر هوشمند</a></li>
+        <li class="ds-drawer-label">ابزارهای رایگان و ترند</li>
+        <li class="ds-drawer-sub"><a href="#FreeTools" data-bs-dismiss="offcanvas">آنالیز سئوی سایت</a></li>
+        <li class="ds-drawer-sub"><a href="#FreeTools" data-bs-dismiss="offcanvas">رادار الگوریتم گوگل</a></li>
+        <li class="ds-drawer-sub"><a href="#FreeTools" data-bs-dismiss="offcanvas">ترند گوگل، دیجی‌کالا، باسلام و ترب</a></li>
+        <li><a data-nav="pricing" href="#Pricing" data-bs-dismiss="offcanvas">تعرفه‌ها</a></li>
+    </ul>
+    <div class="ds-drawer-actions">
+        <button type="button" class="ds-btn ds-btn-ghost" data-ds-theme>
+            <i class="fas fa-moon ds-day"></i>
+            <i class="fas fa-sun ds-night"></i>
+            تغییر تم روشن / تاریک
+        </button>
+        <a class="ds-btn ds-btn-primary" href="#Pricing" data-bs-dismiss="offcanvas">شروع رایگان (۳ روز هدیه)</a>
+        <a class="ds-btn ds-btn-ghost" href="#Pricing" data-bs-dismiss="offcanvas" data-kc-title="ورود" data-kc-info="مسیر ورود در نسخه نهایی: /Authenticate">ورود</a>
+    </div>
+</div>
+
+<main class="hm-page">
+
+    <!-- ==================== SECTION 1: HERO SEARCH CONSOLE ==================== -->
+    <section class="hm-hero ds-grid-bg hm-hero-tree hm-hero-bot hm-hero-dig">
+        <div class="hm-tree" id="HmTree" aria-hidden="true"></div>
+
+        <div class="ds-container hm-hero-inner">
+            <span class="ds-eyebrow">
+                <i class="ds-live"></i>
+                <span id="main-hero-text-slogon-content-label">کشف نیاز واقعی مخاطب فارسی در گوگل، فروشگاه‌ها و AI</span>
+            </span>
+            <h1 class="ds-h1 hm-title">ابزار سئو <span class="colored-text">کیوردچی</span></h1>
+            <p class="ds-lead hm-lead">
+                از کشف کلمات کلیدی در گوگل و فروشگاه‌های ایرانی تا نقشه محتوای Xmind، پایش بک‌لینک لینک‌واچ، مانیتور برند در هوش مصنوعی و اتصال مستقیم به Claude و ChatGPT.
+            </p>
+
+            <div class="hm-console ds-card"
+                 data-seeds="کفش ورزشی مردانه|خرید لپ تاپ ایسوس|آموزش سئو سایت|قهوه اسپرسو"
+                 data-tpl-google="خرید {0}|بهترین {0}|قیمت {0} امروز|آموزش انتخاب {0}|مقایسه {0} و مدل مشابه"
+                 data-tpl-gpt="بهترین برند برای {0} چیست؟|راهنمای خرید {0} با بودجه متوسط|مقایسه کیفیت و قیمت {0}|پیشنهاد متخصصان درباره {0}"
+                 data-tpl-shop="{0} اصل با گارانتی|پرفروش‌ترین {0}|لیست قیمت {0}|نظرات خریداران درباره {0}|تخفیف {0}"
+                 data-tpl-longtail="چطور {0} مناسب بخریم|تفاوت {0} حرفه‌ای و خانگی|بهترین زمان خرید {0}|نکات مهم قبل از خرید {0}"
+                 data-tpl-youtube="بررسی تخصصی {0}|آنباکسینگ و تست {0}|مقایسه ویدیویی {0}|ترفندهای کاربردی {0}"
+                 data-tpl-instagram="ایده ریلز درباره {0}|کپشن فروش {0}|ترند هشتگ {0}|معرفی محصول {0}"
+                 data-diff="آسان|متوسط|رقابتی"
+                 data-bot-hint="یک کلمه کلیدی فارسی بنویس تا پیشنهادها و شاخه‌های درخت روی کنسول ظاهر شوند!">
+
+                <div class="hm-console-top">
+                    <div class="search-bar-tabs">
+                        <ul class="nav ds-seg hm-tabs" role="tablist">
+                            <li class="nav-item tab-1" role="presentation" data-search-type="Google" data-code="k">
+                                <a href="#top" class="nav-link active is-on" role="tab" aria-selected="true">
+                                    <img src="prototype/img/platforms/google.svg" alt="" />گوگل
+                                </a>
+                            </li>
+                            <li class="nav-item tab-7" role="presentation" data-search-type="SearchGPT" data-code="s">
+                                <a href="#top" class="nav-link" role="tab" aria-selected="false">
+                                    <img src="prototype/img/platforms/searchgpt.svg" alt="" />SearchGPT
+                                </a>
+                            </li>
+                            <li class="nav-item tab-5" role="presentation" data-search-type="Digikala" data-code="d">
+                                <a href="#top" class="nav-link" role="tab" aria-selected="false">
+                                    <img src="prototype/img/platforms/digikala.svg" alt="" />دیجی‌کالا
+                                </a>
+                            </li>
+                            <li class="nav-item tab-6" role="presentation" data-search-type="Basalam" data-code="b">
+                                <a href="#top" class="nav-link" role="tab" aria-selected="false">
+                                    <img src="prototype/img/platforms/basalam.svg" alt="" />باسلام
+                                </a>
+                            </li>
+                            <li class="nav-item tab-8" role="presentation" data-search-type="Torob" data-code="t">
+                                <a href="#top" class="nav-link" role="tab" aria-selected="false">
+                                    <img src="prototype/img/platforms/torob.svg" alt="" />ترب
+                                </a>
+                            </li>
+                            <li class="nav-item tab-2" role="presentation" data-search-type="LongTail" data-code="l">
+                                <a href="#top" class="nav-link" role="tab" aria-selected="false">
+                                    <img src="prototype/img/platforms/longtail.svg" alt="" />Long Tail
+                                </a>
+                            </li>
+                            <li class="nav-item tab-3" role="presentation" data-search-type="YouTube" data-code="y">
+                                <a href="#top" class="nav-link" role="tab" aria-selected="false">
+                                    <img src="prototype/img/platforms/youtube.svg" alt="" />یوتیوب
+                                </a>
+                            </li>
+                            <li class="nav-item tab-4" role="presentation" data-search-type="Instagram" data-code="i">
+                                <a href="#top" class="nav-link" role="tab" aria-selected="false">
+                                    <img src="prototype/img/platforms/instagram.svg" alt="" />اینستاگرام
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <span class="hm-live-tag"><i class="ds-live"></i> شبیه‌ساز زنده</span>
+                </div>
+
+                <div class="search-form-wrapper">
+                    <form id="formtag" method="get" action="#top">
+                        <div class="hm-search-row hm-search-row-kc">
+                            <div class="hm-search-field">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                                <input type="text"
+                                       class="search-input-box k-search-input"
+                                       name="KValue"
+                                       id="Search"
+                                       placeholder="کلمه کلیدی اصلی، نام محصول یا خدمت خود را بنویسید…"
+                                       autocomplete="off" />
+                                <input type="hidden" name="SearchType" class="k-search-type" id="k-search-type" value="k" />
+                            </div>
+                            <button type="submit" class="submit-search ds-btn ds-btn-primary hm-submit">
+                                <i class="fas fa-search"></i> جستجو
+                            </button>
+                        </div>
+                    </form>
+                    <div class="search-bar-wrapper-desc hm-tip">
+                        <i class="far fa-lightbulb"></i>
+                        برای نتیجه دقیق‌تر از یک یا دو کلمه استفاده کنید؛ با حرکت روی تب‌ها پلتفرم پیش‌نمایش تغییر می‌کند.
+                    </div>
+                </div>
+
+                <!-- پیش‌نمایش گرافیکی نتایج با یادداشت شفاف نمونه بودن -->
+                <div class="hm-preview">
+                    <div class="ds-tr ds-th">
+                        <span>عبارت پیشنهادی</span>
+                        <span>حجم جستجو (نمونه)</span>
+                        <span>سختی</span>
+                    </div>
+                    <div class="hm-preview-rows" data-hm-rows></div>
+                    <div class="hm-preview-foot">
+                        <span><i class="fas fa-mouse-pointer"></i> با تایپ کردن، جدول و درخت جستجو هم‌زمان تغییر می‌کنند</span>
+                        <span>اعداد جدول نمایشی جهت نمونه هستند؛ استعلام واقعی حجم و سختی در پنل ارائه می‌شود.</span>
+                    </div>
+                </div>
+
+                <div class="hm-guest-cta">
+                    <div class="hm-guest-cta-copy">
+                        <i class="fas fa-gift"></i>
+                        <span>مهمان هستید؟ با ثبت‌نام رایگان، <strong>۳ روز اشتراک هدیه</strong> و ۳ جستجوی روزانه فعال می‌شود.</span>
+                    </div>
+                    <a class="ds-btn ds-btn-ghost ds-btn-sm" href="#Pricing">
+                        دریافت ۳ روز تجربه رایگان <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: PLATFORM KPIs & POPULAR KEYWORDS ==================== -->
+    <section class="hm-kpis-section" aria-label="آمار پلتفرم">
+        <div class="ds-container">
+            <div class="hm-kpis">
+                <div class="ds-card ds-kpi hm-kpi">
+                    <span class="ds-icon-tile"><i class="fas fa-users"></i></span>
+                    <div><b class="ds-num" data-hm-count="22500">22500</b><span>کاربر ثبت‌نام‌شده (نمونه نمایشی)</span></div>
+                </div>
+                <div class="ds-card ds-kpi hm-kpi">
+                    <span class="ds-icon-tile"><i class="fas fa-robot"></i></span>
+                    <div><b class="ds-num" data-hm-count="18400">18400</b><span>مقاله تولیدشده با هوش مصنوعی (نمونه)</span></div>
+                </div>
+                <div class="ds-card ds-kpi hm-kpi">
+                    <span class="ds-icon-tile"><i class="fas fa-search"></i></span>
+                    <div><b class="ds-num" data-hm-count="145000">145000</b><span>گزارش تحقیق کلمه کلیدی (نمونه)</span></div>
+                </div>
+                <div class="ds-card ds-kpi hm-kpi">
+                    <span class="ds-icon-tile"><i class="fas fa-calendar-check"></i></span>
+                    <div><b class="ds-num" data-hm-count="980">980</b><span>روز فعالیت مستمر پلتفرم (نمونه)</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hm-trending-section" aria-label="کلمات کلیدی پرتکرار">
+        <div class="ds-container">
+            <div class="hm-trending">
+                <div class="hm-trending-label"><i class="ds-live"></i> جستجوهای اخیر (نمونه)</div>
+                <div class="hm-ticker" dir="rtl">
+                    <div class="hm-ticker-track">
+                        <div class="hm-ticker-set">
+                            <a href="#top" data-hm-seed-word="طراحی سایت فروشگاهی"><i class="fas fa-search"></i> طراحی سایت فروشگاهی</a>
+                            <a href="#top" data-hm-seed-word="خرید گوشی سامسونگ"><i class="fas fa-search"></i> خرید گوشی سامسونگ</a>
+                            <a href="#top" data-hm-seed-word="آموزش سئو"><i class="fas fa-search"></i> آموزش سئو</a>
+                            <a href="#top" data-hm-seed-word="بک لینک طبیعی"><i class="fas fa-search"></i> بک لینک طبیعی</a>
+                            <a href="#top" data-hm-seed-word="کرم ضد آفتاب"><i class="fas fa-search"></i> کرم ضد آفتاب</a>
+                            <a href="#top" data-hm-seed-word="خرید بلیط هواپیما"><i class="fas fa-search"></i> خرید بلیط هواپیما</a>
+                            <a href="#top" data-hm-seed-word="اسپرسوساز خانگی"><i class="fas fa-search"></i> اسپرسوساز خانگی</a>
+                            <a href="#top" data-hm-seed-word="لوازم جانبی آیفون"><i class="fas fa-search"></i> لوازم جانبی آیفون</a>
+                        </div>
+                        <div class="hm-ticker-set" aria-hidden="true">
+                            <a href="#top" data-hm-seed-word="طراحی سایت فروشگاهی"><i class="fas fa-search"></i> طراحی سایت فروشگاهی</a>
+                            <a href="#top" data-hm-seed-word="خرید گوشی سامسونگ"><i class="fas fa-search"></i> خرید گوشی سامسونگ</a>
+                            <a href="#top" data-hm-seed-word="آموزش سئو"><i class="fas fa-search"></i> آموزش سئو</a>
+                            <a href="#top" data-hm-seed-word="بک لینک طبیعی"><i class="fas fa-search"></i> بک لینک طبیعی</a>
+                            <a href="#top" data-hm-seed-word="کرم ضد آفتاب"><i class="fas fa-search"></i> کرم ضد آفتاب</a>
+                            <a href="#top" data-hm-seed-word="خرید بلیط هواپیما"><i class="fas fa-search"></i> خرید بلیط هواپیما</a>
+                            <a href="#top" data-hm-seed-word="اسپرسوساز خانگی"><i class="fas fa-search"></i> اسپرسوساز خانگی</a>
+                            <a href="#top" data-hm-seed-word="لوازم جانبی آیفون"><i class="fas fa-search"></i> لوازم جانبی آیفون</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: 01 PLATFORMS & RESULT INTELLIGENCE ==================== -->
+    <section class="ds-section" id="HpPlatforms">
+        <div class="ds-container">
+            <div class="ds-head">
+                <span class="ds-eyebrow"><span class="ds-mono">01</span> گوگل · SearchGPT · دیجی‌کالا · باسلام · ترب · یوتیوب</span>
+                <h2 class="ds-h2">هر پلتفرم، <span class="colored-text">داده‌های واقعی خودش</span></h2>
+                <p class="ds-lead">
+                    خروجی کیوردچی در هر موتور جستجو علاوه بر نمای نمودار درختی، دارای نمای جدولی پیشرفته، فیلتر نیت کاربر و استعلام حجم و سختی است.
+                </p>
+            </div>
+
+            <div class="hm-platforms" data-ds-reveal>
+                <div class="ds-seg hm-platform-tabs" role="tablist">
+                    <button type="button" class="is-on" role="tab" aria-selected="true" data-hm-platform="0">
+                        <img src="prototype/img/platforms/google.svg" alt="" /> گوگل و نمای جدولی
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-hm-platform="1">
+                        <img src="prototype/img/platforms/digikala.svg" alt="" /> فروشگاه‌های ایرانی (دیجی‌کالا، ترب، باسلام)
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-hm-platform="2">
+                        <img src="prototype/img/platforms/searchgpt.svg" alt="" /> SearchGPT و Long Tail
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-hm-platform="3">
+                        <img src="prototype/img/platforms/youtube.svg" alt="" /> یوتیوب و اینستاگرام
+                    </button>
+                </div>
+
+                <div class="hm-platform-panels">
+                    <!-- پنل ۱: گوگل و نمای جدولی با حجم جستجو -->
+                    <div class="hm-platform-panel" data-hm-platform-panel="0" role="tabpanel">
+                        <div class="hm-platform-text">
+                            <p>
+                                عبارت‌های پیشنهادی واقعی کاربران فارسی در گوگل را بر اساس پیشوند، پسوند، سوال و نیت جستجو ببینید؛ در نمای جدولی کلمات را مرتب کنید و در صورت نیاز با استعلام از کیف پول، حجم جستجوی ماهانه و سختی کلمه را دریافت کنید.
+                            </p>
+                            <div class="hm-platform-chips">
+                                <span class="ds-chip"><i class="fas fa-table"></i> نمای جدولی و فیلتر</span>
+                                <span class="ds-chip"><i class="fas fa-chart-bar"></i> استعلام حجم و سختی (کیف پول)</span>
+                                <span class="ds-chip ds-chip-ok"><i class="fas fa-file-excel"></i> خروجی اکسل و CSV</span>
+                            </div>
+                        </div>
+                        <div class="ds-card hm-platform-table">
+                            <div class="ds-card-head">
+                                <span class="hm-table-title"><i class="ds-live"></i> پیش‌نمایش جدول نتایج گوگل</span>
+                                <span class="ds-small">اعداد نمونه جهت نمایش ظاهر جدول</span>
+                            </div>
+                            <div class="ds-table hm-table-two">
+                                <div class="ds-tr ds-th"><span>عبارت کلیدی</span><span>تخمین حجم جستجو</span></div>
+                                <div class="ds-tr"><span class="hm-kw">خرید کفش ورزشی مردانه</span><span class="ds-bar"><i style="--v:92"></i><b class="ds-num">14,800</b></span></div>
+                                <div class="ds-tr"><span class="hm-kw">قیمت کفش دویدن نایک اصل</span><span class="ds-bar"><i style="--v:74"></i><b class="ds-num">8,100</b></span></div>
+                                <div class="ds-tr"><span class="hm-kw">بهترین مارک کتونی پیاده‌روی</span><span class="ds-bar"><i style="--v:58"></i><b class="ds-num">4,400</b></span></div>
+                                <div class="ds-tr"><span class="hm-kw">تفاوت کفش رانینگ و باشگاه</span><span class="ds-bar"><i style="--v:41"></i><b class="ds-num">1,900</b></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- پنل ۲: فروشگاه‌های ایرانی -->
+                    <div class="hm-platform-panel" data-hm-platform-panel="1" role="tabpanel" hidden>
+                        <div class="hm-platform-text">
+                            <p>
+                                عبارات واقعی که خریداران مستقیماً داخل جستجوی دیجی‌کالا، باسلام و ترب تایپ می‌کنند؛ دقیقاً مناسب بهینه‌سازی عنوان محصول، تگ‌های دسته‌بندی و کمپین‌های فروشگاهی.
+                            </p>
+                            <div class="hm-platform-chips">
+                                <span class="ds-chip"><i class="fas fa-shopping-bag"></i> دیجی‌کالا</span>
+                                <span class="ds-chip"><i class="fas fa-store"></i> باسلام</span>
+                                <span class="ds-chip"><i class="fas fa-tags"></i> ترب</span>
+                                <span class="ds-chip ds-chip-ok"><i class="fas fa-file-excel"></i> خروجی اکسل</span>
+                            </div>
+                        </div>
+                        <div class="ds-card hm-platform-table">
+                            <div class="ds-card-head">
+                                <span class="hm-table-title"><i class="ds-live"></i> عبارات جستجوی خریداران</span>
+                                <span class="ds-small">مرتب‌شده بر اساس رفتار جستجوی واقعی</span>
+                            </div>
+                            <ol class="hm-typed">
+                                <li class="hm-typed-head">عبارات پرتکرار جستجوی فروشگاهی</li>
+                                <li><i class="fas fa-search"></i><span class="hm-kw">اسپرسوساز نیمه صنعتی نوا</span></li>
+                                <li><i class="fas fa-search"></i><span class="hm-kw">ساعت هوشمند شیائومی ضد آب</span></li>
+                                <li><i class="fas fa-search"></i><span class="hm-kw">عسل طبیعی کوهستان ارگانیک</span></li>
+                                <li><i class="fas fa-search"></i><span class="hm-kw">شارژر اصلی آیفون ۲۰ وات</span></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- پنل ۳: SearchGPT و Long Tail -->
+                    <div class="hm-platform-panel" data-hm-platform-panel="2" role="tabpanel" hidden>
+                        <div class="hm-platform-text">
+                            <p>
+                                پرسش‌های محاوره‌ای که کاربران از موتورهای پاسخگوی هوش مصنوعی (SearchGPT) می‌پرسند و عبارت‌های دم‌دراز کم‌رقابت گوگل را یک‌جا استخراج کنید تا محتوای جامع و پیلار بنویسید.
+                            </p>
+                            <div class="hm-platform-chips">
+                                <span class="ds-chip ds-chip-blue"><i class="fas fa-brain"></i> پرسش‌های مکالمه‌ای AI</span>
+                                <span class="ds-chip"><i class="fas fa-stream"></i> کلمات دم‌دراز کم‌رقابت</span>
+                            </div>
+                        </div>
+                        <div class="ds-card hm-platform-table">
+                            <div class="ds-card-head">
+                                <span class="hm-table-title"><i class="ds-live"></i> نمونه عبارات Long Tail و SearchGPT</span>
+                                <span class="ds-small">مناسب استراتژی خوشه‌های محتوا</span>
+                            </div>
+                            <ol class="hm-typed">
+                                <li class="hm-typed-head">پیشنهادهای سوالی و دم‌دراز</li>
+                                <li><i class="fas fa-comment-dots"></i><span class="hm-kw">برای مغازه کوچک چه دستگاه اسپرسوسازی بهتر است؟</span></li>
+                                <li><i class="fas fa-comment-dots"></i><span class="hm-kw">تفاوت گارانتی شرکتی و اصلی لپ‌تاپ در ایران چیست؟</span></li>
+                                <li><i class="fas fa-comment-dots"></i><span class="hm-kw">چگونه سرعت بارگذاری سایت فروشگاهی را بهبود دهیم؟</span></li>
+                                <li><i class="fas fa-comment-dots"></i><span class="hm-kw">بهترین روش انتخاب کلمه کلیدی برای فروشگاه تازه تاسیس</span></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- پنل ۴: یوتیوب و اینستاگرام -->
+                    <div class="hm-platform-panel" data-hm-platform-panel="3" role="tabpanel" hidden>
+                        <div class="hm-platform-text">
+                            <p>
+                                موضوعاتی که مخاطب فارسی در یوتیوب و اینستاگرام جستجو می‌کند را پیدا کنید و قبل از ضبط ویدیو یا ریلز، عنوان، قلاب و سناریوی دقیق بر پایه تقاضای واقعی بسازید.
+                            </p>
+                            <div class="hm-platform-chips">
+                                <span class="ds-chip"><i class="fab fa-youtube"></i> ایده ویدیوی یوتیوب</span>
+                                <span class="ds-chip"><i class="fab fa-instagram"></i> موضوع ریلز و هشتگ</span>
+                            </div>
+                        </div>
+                        <div class="ds-card hm-platform-table">
+                            <div class="ds-card-head">
+                                <span class="hm-table-title"><i class="ds-live"></i> ایده محتوای ویدیویی</span>
+                                <span class="ds-small">یوتیوب و اینستاگرام</span>
+                            </div>
+                            <ol class="hm-typed">
+                                <li class="hm-typed-head">پیشنهادهای جستجوی ویدیویی</li>
+                                <li><i class="fas fa-play-circle"></i><span class="hm-kw">آنباکسینگ و بررسی دقیق ساعت هوشمند</span></li>
+                                <li><i class="fas fa-play-circle"></i><span class="hm-kw">مقایسه گوشی پرچمدار و میان‌رده در نور شب</span></li>
+                                <li><i class="fas fa-play-circle"></i><span class="hm-kw">۳ اشتباه رایج در سئو صفحه محصول</span></li>
+                                <li><i class="fas fa-play-circle"></i><span class="hm-kw">ایده فیلمبرداری محصول با موبایل در خانه</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: 02 HOW IT WORKS & 03 USE CASES ==================== -->
+    <section class="ds-section ds-section-soft">
+        <div class="ds-container">
+            <div class="ds-head">
+                <span class="ds-eyebrow"><span class="ds-mono">02</span> مسیر یکپارچه سئو در کیوردچی</span>
+                <h2 class="ds-h2">از کلمه تا رتبه‌گیری در <span class="colored-text">سه گام روشن</span></h2>
+            </div>
+            <ol class="hm-pipeline" data-hm-pipeline>
+                <li class="ds-card ds-card-pad">
+                    <span class="hm-node"><i class="fas fa-keyboard"></i></span>
+                    <span class="hm-step-n ds-mono">01</span>
+                    <h3 class="ds-h3">انتخاب پلتفرم و کلیدواژه</h3>
+                    <p>عبارت اصلی یا نام محصول را بنویسید و بین گوگل، SearchGPT، دیجی‌کالا، باسلام، ترب، یوتیوب یا اینستاگرام جابه‌جا شوید.</p>
+                </li>
+                <li class="ds-card ds-card-pad">
+                    <span class="hm-node"><i class="fas fa-chart-pie"></i></span>
+                    <span class="hm-step-n ds-mono">02</span>
+                    <h3 class="ds-h3">تحلیل ساختار، حجم و رقبا</h3>
+                    <p>در نمای درختی و جدولی خوشه‌ها را ببینید، در صورت نیاز حجم و سختی دقیق را استعلام بگیرید و بک‌لینک رقیب را با لینک‌واچ بسنجید.</p>
+                </li>
+                <li class="ds-card ds-card-pad">
+                    <span class="hm-node"><i class="fas fa-layer-group"></i></span>
+                    <span class="hm-step-n ds-mono">03</span>
+                    <h3 class="ds-h3">نقشه Xmind، تولید محتوا و خروجی</h3>
+                    <p>فایل Xmind معماری سایت بسازید، مقاله سئو یا سناریوی اینستاگرام تولید کنید، از اکسل خروجی بگیرید یا مستقیم در Claude با MCP اجرا کنید.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="ds-section" id="UseCases">
+        <div class="ds-container">
+            <div class="ds-head">
+                <span class="ds-eyebrow"><span class="ds-mono">03</span> تجربه‌های واقعی و کاربرد برای نقش‌ها</span>
+                <h2 class="ds-h2">کیوردچی برای <span class="colored-text">تیم شما</span> چه کار می‌سازد؟</h2>
+                <p class="ds-lead">نقش تیم خود را انتخاب کنید تا دستیار کیوردچی امکانات، خروجی و جریان کار متناسب با آن را نمایش دهد.</p>
+            </div>
+
+            <div class="hm-uses-showcase" data-ds-reveal>
+                <!-- کارت یکپارچه: تب‌های افقی متصل به بخش محتوا + ربات ثابت -->
+                <div class="ds-card hm-uses-panel hm-uses-unified">
+                    <div class="hm-uses-cards" role="tablist" aria-label="انتخاب نقش تیم">
+                        <button type="button" class="hm-use-card is-on" role="tab" aria-selected="true"
+                                data-hm-use="0"
+                                data-pose="point-right"
+                                data-say="برای سئوکارها: خوشه‌ها را می‌چینم، لینک سمی را جدا می‌کنم و نقشه Xmind تحویل می‌دهم!">
+                            <span class="hm-use-card-icon"><i class="fas fa-search"></i></span>
+                            <b class="hm-use-card-title">متخصصان سئو</b>
+                        </button>
+
+                        <button type="button" class="hm-use-card" role="tab" aria-selected="false"
+                                data-hm-use="1"
+                                data-pose="point-right"
+                                data-say="برای فروشگاه‌ها: ببینید مشتری در گوگل، دیجی‌کالا، ترب و باسلام دقیقاً چه عبارتی تایپ می‌کند!">
+                            <span class="hm-use-card-icon"><i class="fas fa-shopping-cart"></i></span>
+                            <b class="hm-use-card-title">فروشگاه‌های اینترنتی</b>
+                        </button>
+
+                        <button type="button" class="hm-use-card" role="tab" aria-selected="false"
+                                data-hm-use="2"
+                                data-pose="point-right"
+                                data-say="برای آژانس‌ها: از تحقیق کلمه تا نگارش مقاله با ۴ مدل AI و لینک‌سازی داخلی با ۵ کاربر هم‌زمان!">
+                            <span class="hm-use-card-icon"><i class="fas fa-pen-fancy"></i></span>
+                            <b class="hm-use-card-title">آژانس‌ها و تیم‌های محتوا</b>
+                        </button>
+
+                        <button type="button" class="hm-use-card" role="tab" aria-selected="false"
+                                data-hm-use="3"
+                                data-pose="point-right"
+                                data-say="برای استراتژیست‌های AI: سهم برندتان در ChatGPT و Gemini را بسنجید و با MCP داخل کلود کار کنید!">
+                            <span class="hm-use-card-icon"><i class="fas fa-chess-knight"></i></span>
+                            <b class="hm-use-card-title">استراتژیست‌های AI و GEO</b>
+                        </button>
+
+                        <button type="button" class="hm-use-card" role="tab" aria-selected="false"
+                                data-hm-use="4"
+                                data-pose="cheer"
+                                data-say="برای تولیدکنندگان ویدیو: قبل از ضبط ریلز یا یوتیوب، سوژه و قلاب پربازدید را دقیق پیدا کنید!">
+                            <span class="hm-use-card-icon"><i class="fas fa-video"></i></span>
+                            <b class="hm-use-card-title">تولیدکنندگان محتوای ویدیویی</b>
+                        </button>
+                    </div>
+
+                    <div class="hm-uses-stage">
+                        <div class="hm-uses-content">
+                            <!-- 0: متخصصان سئو -->
+                            <article data-hm-use-panel="0">
+                                <span class="hm-use-role-tag"><i class="fas fa-search"></i> ویژه متخصصان و تیم‌های SEO</span>
+                                <h3 class="ds-h3">کشف خوشه‌ها، پاک‌سازی بک‌لینک و معماری پیلار</h3>
+                                <p>خروجی جدولی گوگل، تحلیل شکاف بک‌لینک رقبا در لینک‌واچ و فایل Xmind سایت یک‌جا در دسترس شماست.</p>
+                                <div class="hm-use-visual hm-uv-seo">
+                                    <div class="hm-uv-card">
+                                        <b>ساختار خوشه Xmind</b>
+                                        <div class="hm-uv-flow">
+                                            <span class="is-core">صفحه پیلار اصلی</span>
+                                            <i class="fas fa-arrow-left"></i>
+                                            <span>خوشه ۱</span>
+                                            <span>خوشه ۲</span>
+                                            <span>خوشه ۳</span>
+                                        </div>
+                                    </div>
+                                    <div class="hm-uv-metrics">
+                                        <span class="ds-chip ds-chip-ok"><i class="fas fa-shield-alt"></i> تشخیص لینک سمی</span>
+                                        <span class="ds-chip ds-chip-blue"><i class="fas fa-columns"></i> نمای جدولی و Gap رقبا</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 1: فروشگاه‌های اینترنتی -->
+                            <article data-hm-use-panel="1" hidden>
+                                <span class="hm-use-role-tag"><i class="fas fa-shopping-cart"></i> ویژه فروشگاه‌های آنلاین</span>
+                                <h3 class="ds-h3">هم‌زمان جستجوی ۴ بازار آنلاین ایران را ببینید</h3>
+                                <p>عنوان و دسته‌بندی محصول را مطابق عبارتی بنویسید که خریدار واقعی مستقیماً داخل جستجوگر وارد می‌کند.</p>
+                                <div class="hm-use-visual hm-uv-shop">
+                                    <div class="hm-uv-markets">
+                                        <span><img src="prototype/img/platforms/google.svg" alt="" /> گوگل</span>
+                                        <span><img src="prototype/img/platforms/digikala.svg" alt="" /> دیجی‌کالا</span>
+                                        <span><img src="prototype/img/platforms/torob.svg" alt="" /> ترب</span>
+                                        <span><img src="prototype/img/platforms/basalam.svg" alt="" /> باسلام</span>
+                                    </div>
+                                    <span class="hm-use-case-tag"><i class="fas fa-chart-line"></i> نمونه موفق: فروشگاه اسباب‌بازی و شارژر اصلی</span>
+                                </div>
+                            </article>
+
+                            <!-- 2: آژانس‌ها -->
+                            <article data-hm-use-panel="2" hidden>
+                                <span class="hm-use-role-tag"><i class="fas fa-pen-fancy"></i> ویژه آژانس‌های محتوا</span>
+                                <h3 class="ds-h3">از کلمه کلیدی تا مقاله سئو و لینک داخلی VIP</h3>
+                                <p>بریف، نگارش با ۴ مدل هوش مصنوعی و لینک‌سازی داخلی با انکرتکست استاندارد در پلن سازمانی ۵ کاربره.</p>
+                                <div class="hm-use-visual hm-uv-agency">
+                                    <div class="hm-uv-steps">
+                                        <span><b>1</b> کلمه و نیت</span>
+                                        <i class="fas fa-chevron-left"></i>
+                                        <span><b>2</b> نگارش ۴مدله AI</span>
+                                        <i class="fas fa-chevron-left"></i>
+                                        <span class="is-hi"><b>3</b> لینک داخلی VIP</span>
+                                    </div>
+                                    <div class="hm-uv-metrics">
+                                        <span class="ds-chip ds-chip-ok"><i class="fas fa-users"></i> ۵ کاربر هم‌زمان در پلن سازمانی</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 3: AI & GEO -->
+                            <article data-hm-use-panel="3" hidden>
+                                <span class="hm-use-role-tag"><i class="fas fa-chess-knight"></i> ویژه استراتژی AI و GEO</span>
+                                <h3 class="ds-h3">رصد برند در پاسخ‌های AI + اتصال مستقیم MCP</h3>
+                                <p>جایگاه برند را در ChatGPT و Gemini پایش کنید و ۲۹ ابزار سئوی کیوردچی را مستقیم داخل Claude صدا بزنید.</p>
+                                <div class="hm-use-visual hm-uv-geo">
+                                    <div class="hm-uv-bar-row">
+                                        <span>حضور در ChatGPT</span>
+                                        <span class="hm-uv-track"><i style="width:78%"></i></span>
+                                        <b class="ds-num" dir="ltr">78%</b>
+                                    </div>
+                                    <div class="hm-uv-bar-row">
+                                        <span>حضور در Gemini</span>
+                                        <span class="hm-uv-track is-alt"><i style="width:64%"></i></span>
+                                        <b class="ds-num" dir="ltr">64%</b>
+                                    </div>
+                                    <div class="hm-uv-metrics">
+                                        <span class="ds-chip ds-chip-blue"><i class="fas fa-plug"></i> <span class="ds-mono">MCP 29 Tools</span> با <span class="ds-mono">OAuth 2.0</span></span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 4: ویدیو و اینستاگرام -->
+                            <article data-hm-use-panel="4" hidden>
+                                <span class="hm-use-role-tag"><i class="fas fa-video"></i> ویژه یوتیوبرها و ادمین‌های اینستاگرام</span>
+                                <h3 class="ds-h3">سناریوی ریلز و موضوع ویدیو بر پایه سرچ واقعی</h3>
+                                <p>به جای حدس زدن موضوع، جستجوهای یوتیوب و اینستاگرام را به قلاب، سناریو و کپشن تبدیل کنید.</p>
+                                <div class="hm-use-visual hm-uv-video">
+                                    <div class="hm-uv-reel-grid">
+                                        <div><i class="fas fa-bolt"></i><b>قلاب ۳ ثانیه اول</b><span>بر پایه دغدغه سرچ</span></div>
+                                        <div><i class="fas fa-align-right"></i><b>سناریو و کپشن</b><span>کوتاه و بلند آماده اجرا</span></div>
+                                        <div><i class="fab fa-youtube"></i><b>تیتر ویدیوی یوتیوب</b><span>مطابق تقاضای فارسی</span></div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <div class="hm-use-nav">
+                                <div class="hm-use-nav-btns">
+                                    <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-hm-use-prev aria-label="نقش قبلی">
+                                        <i class="fas fa-chevron-right"></i> قبلی
+                                    </button>
+                                    <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-hm-use-next aria-label="نقش بعدی">
+                                        بعدی <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button type="button" class="hm-use-replay" data-hm-use-replay aria-label="توضیح دوباره دستیار">
+                                        <i class="fas fa-volume-up"></i> توضیح دوباره
+                                    </button>
+                                </div>
+                                <div class="hm-use-dots" data-hm-use-dots aria-label="نشانگر صفحات">
+                                    <button type="button" class="is-on" data-hm-use-dot="0" aria-label="نقش ۱"></button>
+                                    <button type="button" data-hm-use-dot="1" aria-label="نقش ۲"></button>
+                                    <button type="button" data-hm-use-dot="2" aria-label="نقش ۳"></button>
+                                    <button type="button" data-hm-use-dot="3" aria-label="نقش ۴"></button>
+                                    <button type="button" data-hm-use-dot="4" aria-label="نقش ۵"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ربات فعلی در موقعیت ثابت -->
+                        <div class="hm-uses-presenter">
+                            <div class="hm-use-stage-badge"><i class="ds-live"></i> دستیار توضیح‌دهنده</div>
+                            <p class="hm-use-bubble" data-hm-use-bubble>
+                                برای سئوکارها: خوشه‌ها را می‌چینم، لینک سمی را جدا می‌کنم و نقشه Xmind تحویل می‌دهم!
+                            </p>
+                            <div class="ab-actor hm-use-bot" data-hm-use-actor role="button" tabindex="0" title="برای واکنش یا معرفی بعدی روی ربات کلیک کنید" aria-label="دستیار تعاملی کیوردچی">
+                                <div class="ab-window">
+                                    <div class="ab-float">
+                                        <img class="ab-img is-on" data-pose="point-right" src="prototype/bot/640/ajebhom-point-right.webp" alt="" width="320" height="320" />
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="hm-use-hint">روی ربات کلیک کنید</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حفظ نتایج واقعی کاربران به‌صورت خلاصه بصری زیر بخش -->
+                <div class="hm-use-proof-strip" aria-label="نتایج واقعی کاربران">
+                    <div class="ds-card hm-use-proof-item">
+                        <div class="hm-use-proof-head">
+                            <b>فروشگاه اسباب‌بازی</b>
+                            <span class="ds-chip ds-chip-ok ds-num" dir="ltr">+300%</span>
+                        </div>
+                        <span class="hm-use-proof-meta">رشد ورودی گوگل در ۳ ماه بدون رپورتاژ</span>
+                        <span class="hm-uv-track"><i style="width:96%"></i></span>
+                    </div>
+                    <div class="ds-card hm-use-proof-item">
+                        <div class="hm-use-proof-head">
+                            <b>فروشگاه شارژر اصلی</b>
+                            <span class="ds-chip ds-chip-ok ds-num" dir="ltr">+200%</span>
+                        </div>
+                        <span class="hm-use-proof-meta">رشد در عبارات رقابتی با مدل ذهنی Xmind</span>
+                        <span class="hm-uv-track"><i style="width:74%"></i></span>
+                    </div>
+                    <div class="ds-card hm-use-proof-item">
+                        <div class="hm-use-proof-head">
+                            <b>فروشگاه ایران سایما</b>
+                            <span class="ds-chip ds-chip-ok ds-num" dir="ltr">+50%</span>
+                        </div>
+                        <span class="hm-use-proof-meta">رشد ارگانیک ۳ماهه با تحقیق کلمه کیوردچی</span>
+                        <span class="hm-uv-track is-ok"><i style="width:45%"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 5: 04 AI & SEO ECOSYSTEM SUITE ==================== -->
+    <section class="ds-section ds-section-soft" id="AiSuite">
+        <div class="ds-container">
+            <div class="ds-head">
+                <span class="ds-eyebrow"><span class="ds-mono">04</span> فراتر از تحقیق کلمه کلیدی</span>
+                <h2 class="ds-h2">اکوسیستم ابزارهای تخصصی <span class="colored-text">سئو و هوش مصنوعی</span></h2>
+                <p class="ds-lead">۶ محصول تخصصی کیوردچی برای پوشش کامل زنجیره سئو، محتوا، بک‌لینک، دیده‌شدن در AI و اتوماسیون با Claude.</p>
+            </div>
+
+            <div class="hm-tools-6">
+                <!-- 1. LinkWatch -->
+                <a class="ds-card hm-tool" href="#Pricing" data-ds-reveal data-kc-title="لینک‌واچ (LinkWatch)" data-kc-info="صفحه اختصاصی این ابزار /linkwatch است: بررسی بک‌لینک‌ها، دامنه‌های ارجاع‌دهنده، Spam Score، لینک‌های سمی و شکاف بک‌لینک رقبا (Gap).">
+                    <span class="hm-screen hm-screen-links" aria-hidden="true">
+                        <svg viewBox="0 0 200 110">
+                            <path d="M100 55 L40 25 M100 55 L45 88 M100 55 L160 22 M100 55 L165 85 M100 55 L100 12" />
+                            <circle cx="100" cy="55" r="9" class="is-main" />
+                            <circle cx="40" cy="25" r="5" />
+                            <circle cx="45" cy="88" r="5" />
+                            <circle cx="160" cy="22" r="5" />
+                            <circle cx="165" cy="85" r="5" class="is-bad" />
+                            <circle cx="100" cy="12" r="4" />
+                        </svg>
+                    </span>
+                    <span class="hm-tool-body">
+                        <h3 class="ds-h3">لینک‌واچ (LinkWatch) <span class="ds-badge-new">محبوب</span></h3>
+                        <p>تشخیص لینک سمی، Spam Score، تحلیل انکرتکست و پیدا کردن فرصت‌های لینک‌سازی که رقبا دارند و شما ندارید.</p>
+                        <span class="hm-tool-cta">مشاهده /linkwatch <i class="fas fa-arrow-left"></i></span>
+                    </span>
+                </a>
+
+                <!-- 2. AI Brand Monitor -->
+                <a class="ds-card hm-tool" href="#Pricing" data-ds-reveal data-kc-title="AI برند مانیتور (GEO)" data-kc-info="مسیر محصول /aibrandmonitor و نمونه گزارش رایگان /aibrandmonitor/sample است: سنجش سهم برند شما در پاسخ‌های ChatGPT و Gemini.">
+                    <span class="hm-screen hm-screen-radar" aria-hidden="true">
+                        <i class="hm-mini-sweep"></i>
+                        <b style="--x:30%;--y:34%"></b>
+                        <b style="--x:68%;--y:28%"></b>
+                        <b style="--x:58%;--y:70%"></b>
+                        <em style="--x:28%;--y:72%"></em>
+                    </span>
+                    <span class="hm-tool-body">
+                        <h3 class="ds-h3">AI برند مانیتور (GEO) <span class="ds-badge-new">جدید</span></h3>
+                        <p>ببینید ChatGPT و Gemini در پاسخ به سوال‌های مشتریان درباره برند شما چه می‌گویند و جایگاهتان نسبت به رقبا چقدر است.</p>
+                        <span class="hm-tool-cta">مشاهده /aibrandmonitor <i class="fas fa-arrow-left"></i></span>
+                    </span>
+                </a>
+
+                <!-- 3. CGAi & News -->
+                <a class="ds-card hm-tool" href="#Pricing" data-ds-reveal data-kc-title="تولید محتوای هوشمند SEO و خبر" data-kc-info="صفحات اختصاصی این بخش /CGAi و /newsgeneratorAi هستند: تولید مقاله در ۴ مدل همراه با VIP لینک‌سازی داخلی و انکرتکست.">
+                    <span class="hm-screen hm-screen-write" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i class="is-caret"></i>
+                    </span>
+                    <span class="hm-tool-body">
+                        <h3 class="ds-h3">تولید محتوای هوشمند و خبر</h3>
+                        <p>نگارش مقاله سئو با ۴ مدل مختلف، قابلیت VIP لینک‌سازی داخلی با انکرتکست استاندارد و تولید خبر فوری در پنل.</p>
+                        <span class="hm-tool-cta">مشاهده /CGAi و خبر <i class="fas fa-arrow-left"></i></span>
+                    </span>
+                </a>
+
+                <!-- 4. MCP 29 Tools -->
+                <a class="ds-card hm-tool" href="#Pricing" data-ds-reveal data-kc-title="اتصال MCP به Claude و ChatGPT" data-kc-info="راهنمای اتصال در مسیر /mcp-guide فعال است: ۲۹ ابزار سئوی کیوردچی با احراز هویت OAuth 2.0 مستقیم داخل چت هوش مصنوعی.">
+                    <span class="hm-screen hm-screen-mcp" aria-hidden="true">
+                        <span class="hm-mcp-row"><span class="ds-mono" dir="ltr">keywordchi://mcp</span><span class="ds-chip ds-chip-ok">OAuth 2.0</span></span>
+                        <span class="hm-mcp-row"><span>تحقیق کلمه، Xmind، لینک‌واچ، مقاله</span><span class="ds-chip ds-chip-blue ds-mono">29 tools</span></span>
+                    </span>
+                    <span class="hm-tool-body">
+                        <h3 class="ds-h3">اتصال MCP به Claude و ChatGPT <span class="ds-badge-new">جدید</span></h3>
+                        <p>۲۹ ابزار واقعی سئو با احراز هویت امن OAuth 2.0 تا مستقیم داخل چت، تحقیق کلمه و گزارش‌های کیوردچی را اجرا کنید.</p>
+                        <span class="hm-tool-cta">راهنمای /mcp-guide <i class="fas fa-arrow-left"></i></span>
+                    </span>
+                </a>
+
+                <!-- 5. Xmind Content Map -->
+                <a class="ds-card hm-tool" href="#Pricing" data-ds-reveal data-kc-title="نقشه محتوا (Xmind Pillar & Cluster)" data-kc-info="طراحی معماری کلاستر و پیلار سایت با فایل خروجی Xmind و گراف تعاملی در پنل (همچنین قابل سفارش مستقیم از MCP).">
+                    <span class="hm-screen hm-screen-xmind" aria-hidden="true">
+                        <svg viewBox="0 0 220 110">
+                            <path d="M110 55 C80 55, 65 28, 46 28 M110 55 C80 55, 65 82, 46 82 M110 55 C140 55, 155 28, 174 28 M110 55 C140 55, 155 82, 174 82" />
+                            <rect x="86" y="43" width="48" height="24" rx="8" class="is-pillar" />
+                            <rect x="14" y="18" width="38" height="20" rx="6" class="is-cluster" />
+                            <rect x="14" y="72" width="38" height="20" rx="6" class="is-cluster" />
+                            <rect x="168" y="18" width="38" height="20" rx="6" class="is-cluster" />
+                            <rect x="168" y="72" width="38" height="20" rx="6" class="is-cluster" />
+                        </svg>
+                    </span>
+                    <span class="hm-tool-body">
+                        <h3 class="ds-h3">نقشه محتوا (Xmind)</h3>
+                        <p>طراحی معماری پیلار و کلاستر سایت با مدل استنتاجی، خروجی استاندارد فایل Xmind و گراف تعاملی داخل پنل کاربر.</p>
+                        <span class="hm-tool-cta">ساختار محتوا و دمو <i class="fas fa-arrow-left"></i></span>
+                    </span>
+                </a>
+
+                <!-- 6. Competitor Analysis -->
+                <a class="ds-card hm-tool" href="#Pricing" data-ds-reveal data-kc-title="تحلیل رقبا در پنل کاربری" data-kc-info="ابزار /CompetitorAnalysis مخصوص کاربران دارای حساب در پنل است: بررسی کلمات برتر رقیب و سرعت موبایل و دسکتاپ.">
+                    <span class="hm-screen hm-screen-comp" aria-hidden="true">
+                        <div class="hm-comp-bar"><span>سرعت دسکتاپ</span><span class="hm-comp-track is-ok"><i style="width:91%"></i></span><span class="ds-mono">91</span></div>
+                        <div class="hm-comp-bar"><span>سرعت موبایل</span><span class="hm-comp-track"><i style="width:68%"></i></span><span class="ds-mono">68</span></div>
+                        <div class="hm-comp-bar"><span>پوشش کلمات</span><span class="hm-comp-track is-ok"><i style="width:84%"></i></span><span class="ds-mono">84</span></div>
+                    </span>
+                    <span class="hm-tool-body">
+                        <h3 class="ds-h3">تحلیل رقبا (مخصوص پنل)</h3>
+                        <p>بررسی کلمات کلیدی برتر دامنه‌های رقیب همراه با سنجش عملکرد و سرعت موبایل و دسکتاپ در داشبورد کاربری.</p>
+                        <span class="hm-tool-cta">ورود به /CompetitorAnalysis <i class="fas fa-arrow-left"></i></span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 6: FREE LIVE SEO TOOLS & TRENDS ==================== -->
+    <section class="ds-section" id="FreeTools">
+        <div class="ds-container">
+            <div class="ds-head">
+                <span class="ds-eyebrow"><span class="ds-mono">05</span> دسترسی آزاد و بدون نیاز به اشتراک</span>
+                <h2 class="ds-h2">ابزارهای رایگان و <span class="colored-text">رصد ترندهای لحظه‌ای</span></h2>
+                <p class="ds-lead">ابزارهای عمومی کیوردچی برای تحلیل فوری سئوی صفحه، رصد نوسانات الگوریتم گوگل و دنبال‌کردن موج جستجوهای بازار ایران.</p>
+            </div>
+
+            <div class="hm-free-grid">
+                <a class="ds-card hm-free-card" href="#FreeTools" data-ds-reveal data-kc-title="آنالیز سئو تکنیکال و صفحه" data-kc-info="ابزار رایگان آنالیز سئو در مسیر /seoanalysis با ورود آدرس صفحه و تایید کپچا کار می‌کند.">
+                    <div class="hm-free-head">
+                        <span class="ds-icon-tile"><i class="fas fa-stethoscope"></i></span>
+                        <span class="ds-chip ds-chip-ok">رایگان</span>
+                    </div>
+                    <h3>آنالیز سئو تکنیکال و صفحه</h3>
+                    <p>بررسی آنی تگ‌های عنوان، توضیحات، هدینگ‌ها، ساختار لینک‌ها و خطاهای آن‌پیج هر نشانی وب بدون نیاز به خرید اشتراک.</p>
+                    <span class="hm-free-link">اجرا در /seoanalysis <i class="fas fa-arrow-left"></i></span>
+                </a>
+
+                <a class="ds-card hm-free-card" href="#FreeTools" data-ds-reveal data-kc-title="رادار الگوریتم گوگل" data-kc-info="رادار نوسانات ۳۰ روز اخیر نتایج گوگل در مسیر /radar به‌صورت رایگان قابل مشاهده است.">
+                    <div class="hm-free-head">
+                        <span class="ds-icon-tile"><i class="fas fa-broadcast-tower"></i></span>
+                        <span class="ds-chip ds-chip-ok">زنده</span>
+                    </div>
+                    <h3>رادار الگوریتم گوگل</h3>
+                    <p>پایش روزانه نوسانات صفحات نتایج گوگل در ۳۰ روز اخیر برای تشخیص به‌روزرسانی‌های الگوریتم پیش از افت ترافیک.</p>
+                    <span class="hm-free-link">مشاهده /radar <i class="fas fa-arrow-left"></i></span>
+                </a>
+
+                <a class="ds-card hm-free-card" href="#FreeTools" data-ds-reveal data-kc-title="ترند گوگل ایران" data-kc-info="ترند جستجوهای داغ گوگل در ایران از مسیر /GoogleTrends قابل مشاهده است.">
+                    <div class="hm-free-head">
+                        <span class="ds-icon-tile"><i class="fas fa-fire"></i></span>
+                        <span class="ds-chip">به‌روز</span>
+                    </div>
+                    <h3>ترند گوگل ایران</h3>
+                    <p>موضوعات و خبرهایی که همین امروز در جستجوی فارسی گوگل جهش ناگهانی داشته‌اند را زودتر شکار کنید.</p>
+                    <span class="hm-free-link">مشاهده /GoogleTrends <i class="fas fa-arrow-left"></i></span>
+                </a>
+
+                <a class="ds-card hm-free-card" href="#FreeTools" data-ds-reveal data-kc-title="ترند دیجی‌کالا" data-kc-info="کلمات و کالاهای داغ فروشگاه دیجی‌کالا در مسیر /dgtrend قرار دارد.">
+                    <div class="hm-free-head">
+                        <span class="ds-icon-tile"><i class="fas fa-shopping-bag"></i></span>
+                        <span class="ds-chip">فروشگاهی</span>
+                    </div>
+                    <h3>ترند دیجی‌کالا</h3>
+                    <p>رصد موضوعات و محصولات داغ جستجوشده در بزرگ‌ترین فروشگاه اینترنتی ایران برای انتخاب کالا و محتوا.</p>
+                    <span class="hm-free-link">مشاهده /dgtrend <i class="fas fa-arrow-left"></i></span>
+                </a>
+
+                <a class="ds-card hm-free-card" href="#FreeTools" data-ds-reveal data-kc-title="ترند باسلام" data-kc-info="جستجوهای محبوب و ترند باسلام در مسیر /basalamtrendresult نمایش داده می‌شود.">
+                    <div class="hm-free-head">
+                        <span class="ds-icon-tile"><i class="fas fa-store"></i></span>
+                        <span class="ds-chip">بازارچه</span>
+                    </div>
+                    <h3>ترند باسلام</h3>
+                    <p>نیازهای واقعی خریداران در محصولات بومی، غذایی، صنایع‌دستی و غرفه‌های پرفروش باسلام را کشف کنید.</p>
+                    <span class="hm-free-link">مشاهده /basalamtrendresult <i class="fas fa-arrow-left"></i></span>
+                </a>
+
+                <a class="ds-card hm-free-card" href="#FreeTools" data-ds-reveal data-kc-title="ترند ترب" data-kc-info="گزارش جستجوهای ترند ترب در مسیر /torobtrendresult ارائه می‌شود.">
+                    <div class="hm-free-head">
+                        <span class="ds-icon-tile"><i class="fas fa-tags"></i></span>
+                        <span class="ds-chip">مقایسه قیمت</span>
+                    </div>
+                    <h3>ترند ترب</h3>
+                    <p>پرتکرارترین جستجوهای مقایسه‌قیمت در ترب تا دقیق‌تر بفهمید کاربران دقیقاً دنبال خرید چه مدل کالایی هستند.</p>
+                    <span class="hm-free-link">مشاهده /torobtrendresult <i class="fas fa-arrow-left"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 7: 21-MIN VIDEO + REAL TESTIMONIALS + BOT BAND ==================== -->
+    <section class="ds-section ds-section-soft" id="Learn">
+        <div class="ds-container">
+            <div class="ds-head">
+                <span class="ds-eyebrow"><span class="ds-mono">06</span> آموزش عملی و تجربه متخصصان ایرانی</span>
+                <h2 class="ds-h2">ویدیوی <span class="colored-text">۲۱ دقیقه‌ای</span> و دیدگاه کاربران کیوردچی</h2>
+            </div>
+
+            <div class="hm-learn-grid">
+                <div class="ds-card hm-video-box" data-ds-reveal>
+                    <div class="hm-video-frame">
+                        <video controls preload="metadata" playsinline aria-label="ویدیو آموزش ۲۱ دقیقه‌ای کار با کیوردچی">
+                            <source src="/Image/videos/amoozeh.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                    <div class="hm-video-body">
+                        <h3>چطور از داده‌های کیوردچی نتیجه واقعی بگیریم؟</h3>
+                        <p>
+                            آقای نورمحمدی (بنیانگذار کیوردچی) در این ویدیوی ۲۱ دقیقه‌ای، روش ساختاردهی محتوای سایت و چیدن خوشه‌های کلمات کلیدی را به صورت عملی توضیح داده است تا از همان روز اول خروجی حرفه‌ای بسازید.
+                        </p>
+                        <a class="ds-btn ds-btn-primary ds-btn-sm" href="#Pricing">
+                            شروع رایگان با ۳ روز هدیه <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hm-testimonials-col" data-ds-reveal>
+                    <article class="ds-card hm-testi-card">
+                        <img src="prototype/img/testimonials/comment-user-1.jpg" alt="سحر عالمی" />
+                        <div>
+                            <div class="hm-testi-author">سحر عالمی <span class="ds-muted">(اینفلوئنسر آموزش اینستاگرام)</span></div>
+                            <p class="hm-testi-text">«اگه بهم بگن چی باعث شد تو ۶ روز ۱۰ کا فالوور بگیرم، بدون شک سایت کیوردچی رو به عنوان مهمترین عاملش برای ایده یابی پست هام معرفی می کنم.»</p>
+                        </div>
+                    </article>
+
+                    <article class="ds-card hm-testi-card">
+                        <img src="prototype/img/testimonials/comment-user-2.jpg" alt="امیر یوسفی" />
+                        <div>
+                            <div class="hm-testi-author">امیر یوسفی <span class="ds-muted">(مشاور کسب و کار آنلاین)</span></div>
+                            <p class="hm-testi-text">«تو ۵ سال ۲۵۰۰ تا ویدیو برای کسب و کارها تو اینستاگرام ساختم. ابزار های زیادی کمکم کردن ولی کیوردچی الان بهترینشونه تو زبان فارسی.»</p>
+                        </div>
+                    </article>
+
+                    <article class="ds-card hm-testi-card">
+                        <img src="prototype/img/testimonials/comment-user-3.jpg" alt="عادل طالبی" />
+                        <div>
+                            <div class="hm-testi-author">عادل طالبی <span class="ds-muted">(بنیانگذار آژانس دیجیتال مارکتینگ منظم)</span></div>
+                            <p class="hm-testi-text">«کیوردچی که عالیه، من توی همه کلاس هام و وبینار هام و دوره هام چه حضوری و چه آنلاین همه جا معرفی میکنم.»</p>
+                        </div>
+                    </article>
+
+                    <article class="ds-card hm-testi-card">
+                        <img src="prototype/img/testimonials/comment-user-4.jpg" alt="محسن سالک" />
+                        <div>
+                            <div class="hm-testi-author">محسن سالک <span class="ds-muted">(دیوانسالار ویکیپدیا فارسی)</span></div>
+                            <p class="hm-testi-text">«دونستن اینکه دقیقا مشتری احتمالی ما توی گوگل دنبال چیه نعمت بزرگیه که با وجود کیوردچی امروز بهش دسترسی داریم.»</p>
+                        </div>
+                    </article>
+
+                    <article class="ds-card hm-testi-card">
+                        <img src="prototype/img/testimonials/comment-user-5.jpg" alt="امیر حسینی" />
+                        <div>
+                            <div class="hm-testi-author">امیر حسینی <span class="ds-muted">(مدیرعامل گروه نگاه نو)</span></div>
+                            <p class="hm-testi-text">«نزدیک ۶ ماهه مدل ذهنی کیوردچی رو توی پروژه هامون اجرا می کنیم و نتیجه برای تیم سئومون عالی بوده.»</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- کادر ویژه MCP کیوردچی (اتصال مستقیم به دستیارهای هوش مصنوعی) -->
+    <section class="ds-section hm-quote-section hm-botband-section" id="McpBand" aria-label="سرویس MCP کیوردچی">
+        <div class="ds-container">
+            <div class="hm-botband" data-ds-reveal>
+                <div class="hm-botband-bot" aria-hidden="true">
+                    <img class="is-on" src="prototype/bot/ajebhom-happy.webp" alt="" width="320" height="320" loading="lazy" data-pose="happy" />
+                    <img src="prototype/bot/ajebhom-hello-1.webp" alt="" width="320" height="320" loading="lazy" data-pose="hello-1" />
+                    <img src="prototype/bot/ajebhom-hello-2.webp" alt="" width="320" height="320" loading="lazy" data-pose="hello-2" />
+                </div>
+                <div class="hm-botband-text">
+                    <h2 class="ds-h2">کیوردچی را به <span class="colored-text">دستیار هوش مصنوعی</span> وصل کنید (MCP)</h2>
+                    <p>
+                        با سرور MCP کیوردچی، ابزارهای واقعی تحقیق کلمه، آنالیز سئو، نقشه محتوا، لینک‌واچ و تولید مقاله را مستقیم از داخل چت در Claude، ChatGPT و Cursor اجرا کنید.
+                    </p>
+                    <a class="ds-btn ds-btn-white" href="#AiSuite"
+                       data-kc-title="سرویس MCP کیوردچی"
+                       data-kc-info="در نسخه نهایی، این دکمه مستقیم به لندینگ کامل آموزش و اتصال MCP در مسیر /mcp-guide هدایت می‌شود.">
+                        آشنایی و اتصال MCP <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription plans and service explorer -->
+    <section class="ds-section ds-section-soft pricing-section" id="Pricing" aria-labelledby="kcPricingTitle">
+        <div class="ds-container">
+            <div class="ds-head">
+                <h2 class="ds-h2" id="kcPricingTitle">بسته‌های <span class="colored-text">اشتراک کیوردچی</span></h2>
+                <p class="ds-lead">بسته‌ها را بر اساس تعداد کاربران هم‌زمان، سقف جستجو و اعتبار ابزارها مقایسه کنید.</p>
+            </div>
+
+            <aside class="ds-card kc-trial-card" aria-labelledby="kcTrialTitle">
+                <div class="kc-trial-ticket" aria-hidden="true"><b>۳</b><span>روز رایگان</span></div>
+                <div class="kc-trial-text">
+                    <h3 id="kcTrialTitle">قبل از خرید، کیوردچی را رایگان تجربه کنید!</h3>
+                    <p>سه روز رایگان، تحقیق کلمات کلیدی و ابزارهای برنامه‌ریزی و تحلیل را امتحان کنید.</p>
+                </div>
+                <button type="button" class="ds-btn ds-btn-ghost" data-kc-title="اشتراک آزمایشی سه‌روزه" data-kc-info="با ثبت‌نام، سه روز به امکانات پریمیوم تحقیق کلمات کلیدی دسترسی دارید. فعال‌سازی این هدیه در نسخهٔ اصلی انجام می‌شود.">
+                    شروع استفاده رایگان <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                </button>
+            </aside>
+
+
+            <div class="kc-plans-block" id="kcPricingPlans">
+                <div class="kc-pricing-period">
+                    <h3>دورهٔ اشتراک</h3>
+                    <fieldset class="ds-seg kc-period-switch">
+                        <legend class="visually-hidden">دوره اشتراک</legend>
+                            <label>
+                                <input class="visually-hidden" type="radio" name="kc-billing-period" value="1"
+                                       checked="checked" aria-controls="kcPlanCards kcCompareTable" />
+                                <span>&#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;</span>
+                            </label>
+                            <label>
+                                <input class="visually-hidden" type="radio" name="kc-billing-period" value="3" aria-controls="kcPlanCards kcCompareTable" />
+                                <span>&#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;</span>
+                            </label>
+                    </fieldset>
+                    <span class="visually-hidden" data-pricing-status role="status"></span>
+                </div>
+
+                <details class="hm-compare-box">
+                    <summary class="hm-compare-toggle">
+                        <i class="fas fa-table" aria-hidden="true"></i>
+                        جدول مقایسهٔ سه بسته <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="ds-card hm-compare-card hm-compare-wrap">
+                        <div class="hm-compare-scroll" tabindex="0" role="region" aria-label="جدول مقایسه بسته‌ها">
+                            <table class="hm-compare-table" id="kcCompareTable">
+                                <caption class="visually-hidden">مقایسهٔ امکانات و مبالغ بسته‌ها در دورهٔ انتخاب‌شده</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ویژگی</th>
+                                            <th scope="col">&#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631;</th>
+                                            <th scope="col" class="is-best-col">&#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</th>
+                                            <th scope="col">&#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</th>
+                                    </tr>
+                                </thead>
+                                    <tbody data-pricing-months="1">
+                                            <tr>
+                                                <th scope="row">&#x642;&#x6CC;&#x645;&#x62A; &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;</th>
+                                                    <td>&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td class="is-best-col">&#x6F6;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td>&#x6F1;&#x66C;&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x6A9;&#x627;&#x631;&#x628;&#x631; &#x647;&#x645;&#x200C;&#x632;&#x645;&#x627;&#x646;</th>
+                                                    <td>&#x6F1;</td>
+                                                    <td class="is-best-col">&#x6F2;</td>
+                                                    <td>&#x6F3;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x62F;&#x642;&#x6CC;&#x642;&#x647;</th>
+                                                    <td>&#x6F2;</td>
+                                                    <td class="is-best-col">&#x6F3;</td>
+                                                    <td>&#x6F9;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x633;&#x627;&#x639;&#x62A;</th>
+                                                    <td>&#x6F2;&#x6F0;</td>
+                                                    <td class="is-best-col">&#x6F3;&#x6F0;</td>
+                                                    <td>&#x6F9;&#x6F0;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x631;&#x648;&#x632;</th>
+                                                    <td>&#x6F3;&#x6F0;&#x6F0;</td>
+                                                    <td class="is-best-col">&#x6F6;&#x6F0;&#x6F0;</td>
+                                                    <td>&#x6F1;&#x66C;&#x6F8;&#x6F0;&#x6F0;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</th>
+                                                    <td>&#x646;&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td>&#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x627;&#x639;&#x62A;&#x628;&#x627;&#x631; &#x645;&#x634;&#x62A;&#x631;&#x6A9; &#x62A;&#x648;&#x644;&#x6CC;&#x62F; &#x645;&#x62D;&#x62A;&#x648;&#x627;&#x60C; &#x62E;&#x628;&#x631; &#x648; &#x633;&#x646;&#x627;&#x631;&#x6CC;&#x648;&#x6CC; &#x627;&#x6CC;&#x646;&#x633;&#x62A;&#x627;&#x6AF;&#x631;&#x627;&#x645;</th>
+                                                    <td>&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                                    <td class="is-best-col">&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                                    <td>&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x644;&#x6CC;&#x646;&#x6A9;&#x200C;&#x648;&#x627;&#x686;</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x6F1; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                                    <td>&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x627;&#x631;&#x62A;&#x642;&#x627; &#x628;&#x627; &#x6A9;&#x633;&#x631; &#x631;&#x648;&#x632;&#x647;&#x627;&#x6CC; &#x628;&#x627;&#x642;&#x6CC;&#x645;&#x627;&#x646;&#x62F;&#x647;</th>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC;</th>
+                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x62A;&#x6CC;&#x6A9;&#x62A;&#x6CC;</td>
+                                                    <td class="is-best-col">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
+                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</th>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</th>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">AI Brand Monitor</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                            </tr>
+                                    </tbody>
+                                    <tbody data-pricing-months="3" hidden="hidden">
+                                            <tr>
+                                                <th scope="row">&#x642;&#x6CC;&#x645;&#x62A; &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;</th>
+                                                    <td>&#x6F5;&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td class="is-best-col">&#x6F1;&#x66C;&#x6F5;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td>&#x6F2;&#x66C;&#x6F9;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x635;&#x631;&#x641;&#x647;&#x200C;&#x62C;&#x648;&#x6CC;&#x6CC; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;</th>
+                                                    <td>&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td class="is-best-col">&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td>&#x6F7;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x6A9;&#x627;&#x631;&#x628;&#x631; &#x647;&#x645;&#x200C;&#x632;&#x645;&#x627;&#x646;</th>
+                                                    <td>&#x6F1;</td>
+                                                    <td class="is-best-col">&#x6F2;</td>
+                                                    <td>&#x6F3;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x62F;&#x642;&#x6CC;&#x642;&#x647;</th>
+                                                    <td>&#x6F2;</td>
+                                                    <td class="is-best-col">&#x6F3;</td>
+                                                    <td>&#x6F9;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x633;&#x627;&#x639;&#x62A;</th>
+                                                    <td>&#x6F2;&#x6F0;</td>
+                                                    <td class="is-best-col">&#x6F3;&#x6F0;</td>
+                                                    <td>&#x6F9;&#x6F0;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x631;&#x648;&#x632;</th>
+                                                    <td>&#x6F3;&#x6F0;&#x6F0;</td>
+                                                    <td class="is-best-col">&#x6F6;&#x6F0;&#x6F0;</td>
+                                                    <td>&#x6F1;&#x66C;&#x6F8;&#x6F0;&#x6F0;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</th>
+                                                    <td>&#x646;&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                                    <td>&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x627;&#x639;&#x62A;&#x628;&#x627;&#x631; &#x645;&#x634;&#x62A;&#x631;&#x6A9; &#x62A;&#x648;&#x644;&#x6CC;&#x62F; &#x645;&#x62D;&#x62A;&#x648;&#x627;&#x60C; &#x62E;&#x628;&#x631; &#x648; &#x633;&#x646;&#x627;&#x631;&#x6CC;&#x648;&#x6CC; &#x627;&#x6CC;&#x646;&#x633;&#x62A;&#x627;&#x6AF;&#x631;&#x627;&#x645;</th>
+                                                    <td>&#x6F1;&#x6F0; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                                    <td class="is-best-col">&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                                    <td>&#x6F4;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x644;&#x6CC;&#x646;&#x6A9;&#x200C;&#x648;&#x627;&#x686;</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x6F2; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                                    <td>&#x6F6; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x627;&#x631;&#x62A;&#x642;&#x627; &#x628;&#x627; &#x6A9;&#x633;&#x631; &#x631;&#x648;&#x632;&#x647;&#x627;&#x6CC; &#x628;&#x627;&#x642;&#x6CC;&#x645;&#x627;&#x646;&#x62F;&#x647;</th>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC;</th>
+                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x62A;&#x6CC;&#x6A9;&#x62A;&#x6CC;</td>
+                                                    <td class="is-best-col">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
+                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</th>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</th>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
+                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">AI Brand Monitor</th>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
+                                            </tr>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+
+                <div class="kc-plan-grid" id="kcPlanCards">
+                        <article class="ds-card kc-plan" aria-labelledby="kc-plan-starter">
+                            <header class="kc-plan-header">
+                                <div class="kc-plan-title">
+                                    <span class="kc-plan-icon" aria-hidden="true"><i class="fas fa-user"></i></span>
+                                    <div>
+                                        <h4 id="kc-plan-starter">&#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631;</h4>
+                                        <span class="kc-plan-users">&#x6F1; کاربر هم‌زمان</span>
+                                    </div>
+                                </div>
+                                    <div class="kc-plan-offer" data-pricing-months="1">
+                                        <p class="kc-plan-price"><bdi>&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
+                                        <p class="kc-plan-term">
+                                            <span>برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647;</span>
+                                        </p>
+                                        <button type="button" class="ds-btn ds-btn-ghost"
+                                                data-kc-title="بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;"
+                                                data-kc-info="مبلغ این بسته برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647; برابر با &#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                            انتخاب بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
+                                        <p class="kc-plan-price"><bdi>&#x6F5;&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
+                                        <p class="kc-plan-term">
+                                            <span>برای &#x633;&#x647; &#x645;&#x627;&#x647;</span>
+                                                <strong>&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; صرفه‌جویی</strong>
+                                        </p>
+                                        <button type="button" class="ds-btn ds-btn-ghost"
+                                                data-kc-title="بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;"
+                                                data-kc-info="مبلغ این بسته برای &#x633;&#x647; &#x645;&#x627;&#x647; برابر با &#x6F5;&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                            انتخاب بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                            </header>
+
+                            <div class="kc-plan-cashback">
+                                <i class="fas fa-wallet" aria-hidden="true"></i>
+                                <span>&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</span>
+                                    <strong data-pricing-months="1">
+                                        &#x646;&#x62F;&#x627;&#x631;&#x62F;
+                                    </strong>
+                                    <strong data-pricing-months="3" hidden="hidden">
+                                        &#x646;&#x62F;&#x627;&#x631;&#x62F;
+                                    </strong>
+                            </div>
+
+                            <div class="kc-plan-search">
+                                <h5>تحقیق کلمه کلیدی <strong class="kc-included">نامحدود</strong></h5>
+                                <p>حداکثر &#x6F2; در دقیقه، &#x6F2;&#x6F0; در ساعت و &#x6F3;&#x6F0;&#x6F0; در روز</p>
+                            </div>
+
+                            <dl class="kc-plan-features">
+                                <div>
+                                    <dt>اعتبار تولید محتوا</dt>
+                                    <dd>
+                                            <span class="kc-quota" data-pricing-months="1">&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                            <span class="kc-quota" data-pricing-months="3" hidden="hidden">&#x6F1;&#x6F0; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                    </dd>
+                                    <dd class="kc-feature-note"><small>مشترک بین مقاله، خبر و سناریوی اینستاگرام · امکان خرید اعتبار بیشتر</small></dd>
+                                </div>
+                                <div class="kc-plan-feature-linkwatch">
+                                    <dt>لینک‌واچ</dt>
+                                    <dd>
+                                            <span data-pricing-months="1">
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                            </span>
+                                            <span data-pricing-months="3" hidden="hidden">
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                            </span>
+                                    </dd>
+                                </div>
+                                    <div>
+                                        <dt>&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</dt>
+                                        <dd>
+                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</dt>
+                                        <dd>
+                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                            <dd class="kc-feature-note"><small class="kc-metrics-note">با اشتراک، جستجوی ماهانه نامحدود است. هزینهٔ هر استعلام حجم و سختی از کیف پول کسر می‌شود.</small></dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>AI Brand Monitor</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                    </div>
+                            </dl>
+                        </article>
+                        <article class="ds-card kc-plan kc-plan-recommended" aria-labelledby="kc-plan-duo">
+                            <header class="kc-plan-header">
+                                <div class="kc-plan-title">
+                                    <span class="kc-plan-icon" aria-hidden="true"><i class="fas fa-user-friends"></i></span>
+                                    <div>
+                                        <h4 id="kc-plan-duo">&#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</h4>
+                                        <span class="kc-plan-users">&#x6F2; کاربر هم‌زمان</span>
+                                    </div>
+                                        <span class="kc-plan-pick"><i class="fas fa-star" aria-hidden="true"></i> پیشنهاد کیوردچی</span>
+                                </div>
+                                    <div class="kc-plan-offer" data-pricing-months="1">
+                                        <p class="kc-plan-price"><bdi>&#x6F6;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
+                                        <p class="kc-plan-term">
+                                            <span>برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647;</span>
+                                        </p>
+                                        <button type="button" class="ds-btn ds-btn-primary"
+                                                data-kc-title="بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;"
+                                                data-kc-info="مبلغ این بسته برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647; برابر با &#x6F6;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                            انتخاب بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
+                                        <p class="kc-plan-price"><bdi>&#x6F1;&#x66C;&#x6F5;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
+                                        <p class="kc-plan-term">
+                                            <span>برای &#x633;&#x647; &#x645;&#x627;&#x647;</span>
+                                                <strong>&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; صرفه‌جویی</strong>
+                                        </p>
+                                        <button type="button" class="ds-btn ds-btn-primary"
+                                                data-kc-title="بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;"
+                                                data-kc-info="مبلغ این بسته برای &#x633;&#x647; &#x645;&#x627;&#x647; برابر با &#x6F1;&#x66C;&#x6F5;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                            انتخاب بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                            </header>
+
+                            <div class="kc-plan-cashback has-cashback">
+                                <i class="fas fa-wallet" aria-hidden="true"></i>
+                                <span>&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</span>
+                                    <strong data-pricing-months="1">
+                                        &#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
+                                    </strong>
+                                    <strong data-pricing-months="3" hidden="hidden">
+                                        &#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
+                                    </strong>
+                            </div>
+
+                            <div class="kc-plan-search">
+                                <h5>تحقیق کلمه کلیدی <strong class="kc-included">نامحدود</strong></h5>
+                                <p>حداکثر &#x6F3; در دقیقه، &#x6F3;&#x6F0; در ساعت و &#x6F6;&#x6F0;&#x6F0; در روز</p>
+                            </div>
+
+                            <dl class="kc-plan-features">
+                                <div>
+                                    <dt>اعتبار تولید محتوا</dt>
+                                    <dd>
+                                            <span class="kc-quota" data-pricing-months="1">&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                            <span class="kc-quota" data-pricing-months="3" hidden="hidden">&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                    </dd>
+                                    <dd class="kc-feature-note"><small>مشترک بین مقاله، خبر و سناریوی اینستاگرام · امکان خرید اعتبار بیشتر</small></dd>
+                                </div>
+                                <div class="kc-plan-feature-linkwatch">
+                                    <dt>لینک‌واچ</dt>
+                                    <dd>
+                                            <span data-pricing-months="1">
+                                                <span class="kc-quota">&#x6F1; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                                    <small>امکان خرید اعتبار بیشتر</small>
+                                            </span>
+                                            <span data-pricing-months="3" hidden="hidden">
+                                                <span class="kc-quota">&#x6F2; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                                    <small>امکان خرید اعتبار بیشتر</small>
+                                            </span>
+                                    </dd>
+                                </div>
+                                    <div>
+                                        <dt>&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</dt>
+                                        <dd>
+                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</dt>
+                                        <dd>
+                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                            <dd class="kc-feature-note"><small class="kc-metrics-note">با اشتراک، جستجوی ماهانه نامحدود است. هزینهٔ هر استعلام حجم و سختی از کیف پول کسر می‌شود.</small></dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>AI Brand Monitor</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                    </div>
+                            </dl>
+                        </article>
+                        <article class="ds-card kc-plan" aria-labelledby="kc-plan-trio">
+                            <header class="kc-plan-header">
+                                <div class="kc-plan-title">
+                                    <span class="kc-plan-icon" aria-hidden="true"><i class="fas fa-users"></i></span>
+                                    <div>
+                                        <h4 id="kc-plan-trio">&#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</h4>
+                                        <span class="kc-plan-users">&#x6F3; کاربر هم‌زمان</span>
+                                    </div>
+                                </div>
+                                    <div class="kc-plan-offer" data-pricing-months="1">
+                                        <p class="kc-plan-price"><bdi>&#x6F1;&#x66C;&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
+                                        <p class="kc-plan-term">
+                                            <span>برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647;</span>
+                                        </p>
+                                        <button type="button" class="ds-btn ds-btn-ghost"
+                                                data-kc-title="بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;"
+                                                data-kc-info="مبلغ این بسته برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647; برابر با &#x6F1;&#x66C;&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                            انتخاب بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
+                                        <p class="kc-plan-price"><bdi>&#x6F2;&#x66C;&#x6F9;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
+                                        <p class="kc-plan-term">
+                                            <span>برای &#x633;&#x647; &#x645;&#x627;&#x647;</span>
+                                                <strong>&#x6F7;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; صرفه‌جویی</strong>
+                                        </p>
+                                        <button type="button" class="ds-btn ds-btn-ghost"
+                                                data-kc-title="بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;"
+                                                data-kc-info="مبلغ این بسته برای &#x633;&#x647; &#x645;&#x627;&#x647; برابر با &#x6F2;&#x66C;&#x6F9;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                            انتخاب بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                            </header>
+
+                            <div class="kc-plan-cashback has-cashback">
+                                <i class="fas fa-wallet" aria-hidden="true"></i>
+                                <span>&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</span>
+                                    <strong data-pricing-months="1">
+                                        &#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
+                                    </strong>
+                                    <strong data-pricing-months="3" hidden="hidden">
+                                        &#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
+                                    </strong>
+                            </div>
+
+                            <div class="kc-plan-search">
+                                <h5>تحقیق کلمه کلیدی <strong class="kc-included">نامحدود</strong></h5>
+                                <p>حداکثر &#x6F9; در دقیقه، &#x6F9;&#x6F0; در ساعت و &#x6F1;&#x66C;&#x6F8;&#x6F0;&#x6F0; در روز</p>
+                            </div>
+
+                            <dl class="kc-plan-features">
+                                <div>
+                                    <dt>اعتبار تولید محتوا</dt>
+                                    <dd>
+                                            <span class="kc-quota" data-pricing-months="1">&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                            <span class="kc-quota" data-pricing-months="3" hidden="hidden">&#x6F4;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                    </dd>
+                                    <dd class="kc-feature-note"><small>مشترک بین مقاله، خبر و سناریوی اینستاگرام · امکان خرید اعتبار بیشتر</small></dd>
+                                </div>
+                                <div class="kc-plan-feature-linkwatch">
+                                    <dt>لینک‌واچ</dt>
+                                    <dd>
+                                            <span data-pricing-months="1">
+                                                <span class="kc-quota">&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                                    <small>امکان خرید اعتبار بیشتر</small>
+                                            </span>
+                                            <span data-pricing-months="3" hidden="hidden">
+                                                <span class="kc-quota">&#x6F6; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
+                                                    <small>امکان خرید اعتبار بیشتر</small>
+                                            </span>
+                                    </dd>
+                                </div>
+                                    <div>
+                                        <dt>&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</dt>
+                                        <dd>
+                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</dt>
+                                        <dd>
+                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                            <dd class="kc-feature-note"><small class="kc-metrics-note">با اشتراک، جستجوی ماهانه نامحدود است. هزینهٔ هر استعلام حجم و سختی از کیف پول کسر می‌شود.</small></dd>
+                                    </div>
+                                    <div>
+                                        <dt>&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>AI Brand Monitor</dt>
+                                        <dd>
+                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
+                                        </dd>
+                                    </div>
+                            </dl>
+                        </article>
+                </div>
+
+                <div class="kc-pricing-notes">
+                    <p data-pricing-months="3" hidden>صرفه‌جویی سه‌ماهه نسبت به خرید سه اشتراک یک‌ماهه محاسبه شده است.</p>
+                    <p>مبلغ کش‌بک پس از خرید به موجودی کیف پول اضافه می‌شود.</p>
+                </div>
+
+
+            </div>
+
+            <div class="ds-head kc-pricing-services">
+                <h3>سرویس‌های کیوردچی و مدل پرداخت</h3>
+                <p class="ds-lead">در این بخش با سرویس‌های فعلی آشنا شوید. قیمت‌ها و سهمیه‌های پیشنهادی این پیش‌نمایش را در کارت‌های بالا ببینید.</p>
+                <div class="kc-color-legend" aria-label="کد رنگی مدل‌های پرداخت">
+                    <span class="kc-legend-pill is-sub"><i class="fas fa-circle" aria-hidden="true"></i> اشتراک ماهانه</span>
+                    <span class="kc-legend-pill is-credit"><i class="fas fa-circle" aria-hidden="true"></i> اعتبار ابزار</span>
+                    <span class="kc-legend-pill is-wallet"><i class="fas fa-circle" aria-hidden="true"></i> کیف پول (پرداخت به‌ازای مصرف)</span>
+                </div>
+            </div>
+
+            <!-- بخش معرفی سرویس‌ها (Service Explorer) -->
+            <div class="kc-explorer" id="kcServiceExplorer">
+                <div class="kc-explorer-sidebar" role="tablist" aria-label="فهرست سرویس‌های کیوردچی">
+                    <button type="button" class="kc-exp-tab is-active" role="tab" aria-selected="true" aria-controls="kcServicePanel" data-service-key="keyword-research">
+                        <span class="kc-exp-tab-icon is-sub" aria-hidden="true"><i class="fas fa-search"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تحقیق کلمات کلیدی</b>
+                            <small class="kc-pay-tag is-sub">اشتراک + کیف پول</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="ai-content">
+                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-pen-nib"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تولید محتوا و مقاله AI</b>
+                            <small class="kc-pay-tag is-credit">اعتبار</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="instagram-scenario">
+                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-film"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تولید سناریوی اینستاگرام</b>
+                            <small class="kc-pay-tag is-credit">اعتبار مقاله</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="mindmap">
+                        <span class="kc-exp-tab-icon is-standalone" aria-hidden="true"><i class="fas fa-project-diagram"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>نقشه محتوا (Xmind)</b>
+                            <small class="kc-pay-tag is-standalone">سرویس مستقل</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="linkwatch">
+                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-link"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تحلیل بک‌لینک و لینک‌واچ</b>
+                            <small class="kc-pay-tag is-credit">اعتبار</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="brand-monitor">
+                        <span class="kc-exp-tab-icon is-standalone" aria-hidden="true"><i class="fas fa-robot"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>پایش برند در هوش مصنوعی</b>
+                            <small class="kc-pay-tag is-standalone">سرویس مستقل</small>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="ds-card kc-explorer-panel" id="kcServicePanel" role="tabpanel" tabindex="0">
+                    <!-- محتوای پیش‌فرض برای رندر فوری بدون وابستگی به تاخیر اجرا؛ پس از لود از آرایه KC_PRICING_SERVICES همگام و مدیریت می‌شود -->
+                    <div class="kc-exp-head">
+                        <div class="kc-exp-title-wrap">
+                            <span class="kc-exp-panel-icon is-sub" aria-hidden="true"><i class="fas fa-search"></i></span>
+                            <div>
+                                <h3 class="kc-exp-title">تحقیق کلمات کلیدی</h3>
+                                <div class="kc-exp-badges">
+                                    <span class="kc-pay-badge is-sub">اشتراک ماهانه</span>
+                                    <span class="kc-pay-badge is-wallet">حجم و سختی از کیف پول</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="kc-exp-desc">
+                        با ابزار تحقیق کلمات کلیدی کیوردچی می‌توانید بدون محدودیت تعداد جستجو، کلمات کلیدی مرتبط با کسب‌وکار خود را پیدا کنید، آن‌ها را بررسی کنید و خروجی اکسل دریافت کنید.
+                    </p>
+
+                    <div class="kc-exp-cost-box">
+                        <div class="kc-exp-box-title"><i class="fas fa-calculator" aria-hidden="true"></i> نحوه محاسبه هزینه</div>
+                        <p class="kc-exp-cost-main">با تهیه اشتراک تحقیق کلمات کلیدی، جستجو نامحدود می‌شود؛ اما نامحدود بودن جستجو به معنی رایگان بودن اطلاعات تکمیلی کلمات نیست.</p>
+                        <div class="kc-exp-split-note">
+                            <span class="kc-split-pill is-sub"><strong>اشتراک:</strong> جستجوی نامحدود + اکسل + MCP</span>
+                            <span class="kc-split-pill is-wallet"><strong>کیف پول:</strong> استعلام حجم جستجو (Search Volume) و سختی کلمه (KD) به‌ازای هر درخواست</span>
+                        </div>
+                    </div>
+
+                    <div class="kc-exp-notes">
+                        <div class="kc-exp-box-title"><i class="fas fa-list-ul" aria-hidden="true"></i> نکات مهم و محدودیت‌ها</div>
+                        <ul>
+                            <li>امکان جستجو بدون محدودیت تعداد با اشتراک فعال</li>
+                            <li>محدودیت استفاده: حداکثر <strong class="ds-num" dir="ltr">3</strong> جستجو در دقیقه، <strong class="ds-num" dir="ltr">30</strong> جستجو در ساعت و <strong class="ds-num" dir="ltr">300</strong> جستجو در روز</li>
+                            <li>امکان دریافت خروجی اکسل کامل و استفاده از MCP برای اتصال به ابزارهای هوش مصنوعی</li>
+                        </ul>
+                    </div>
+
+                    <div class="kc-exp-gift-box">
+                        <i class="fas fa-gift" aria-hidden="true"></i>
+                        <span>بسته‌های اشتراک شامل <strong>۱۰۰,۰۰۰ تا ۵۰۰,۰۰۰ تومان شارژ هدیه کیف پول</strong> برای استعلام حجم جستجو و سختی کلمه هستند.</span>
+                    </div>
+
+                    <div class="kc-exp-foot">
+                        <a class="kc-exp-guide-link" href="#kcServiceExplorer" data-service-guide="keyword-research" data-kc-title="راهنمای تحقیق کلمات کلیدی" data-kc-info="مسیر راهنمای کامل این سرویس به‌زودی در نسخه نهایی تنظیم می‌شود (Placeholder قابل تنظیم).">
+                            مشاهده راهنمای کامل این سرویس ←
+                        </a>
+                        <a class="kc-exp-plans-jump" href="#kcPricingPlans">مشاهده بسته‌های ترکیبی <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="hm-pricing-free-note">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                ابزارهای عمومی کیوردچی (ترندهای گوگل، دیجی‌کالا، باسلام، ترب، رادار نوسانات گوگل و آنالیز سئوی سایت) همیشه <strong>رایگان</strong> هستند.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 9: FAQ & NEWSLETTER ==================== -->
+    <section class="ds-section hm-news-section newsletter-section" id="Faq">
+        <div class="ds-container">
+            <div class="ds-head">
+                <span class="ds-eyebrow"><span class="ds-mono">08</span> پرسش‌های پرتکرار کاربران</span>
+                <h2 class="ds-h2">سوالات متداول <span class="colored-text">کیوردچی</span></h2>
+            </div>
+
+            <div class="hm-faq-list">
+                <details class="ds-card hm-faq-item" open>
+                    <summary>تفاوت اشتراک جستجو با هزینه حجم جستجو و سختی کلمه چیست؟ <i class="fas fa-chevron-down"></i></summary>
+                    <p>با خرید اشتراک شخصی یا سازمانی، جستجوی کلمات کلیدی نامحدود می‌شود؛ اما استعلام دقیق حجم جستجو و سختی کلمه به صورت جداگانه و با کسر از موجودی کیف پول انجام می‌شود.</p>
+                </details>
+                <details class="ds-card hm-faq-item">
+                    <summary>بسته رایگان ۳ روزه چه امکاناتی را برای تست فعال می‌کند؟ <i class="fas fa-chevron-down"></i></summary>
+                    <p>پس از ثبت‌نام جدید، ۳ روز اشتراک هدیه عضویت فعال می‌شود تا محیط پنل، تحقیق کلمات و گردش کار ابزارها را پیش از خرید بسته بررسی کنید.</p>
+                </details>
+                <details class="ds-card hm-faq-item">
+                    <summary>اتصال MCP چطور با Claude و ChatGPT کار می‌کند؟ <i class="fas fa-chevron-down"></i></summary>
+                    <p>از طریق استاندارد امن OAuth 2.0 می‌توانید حساب کیوردچی خود را متصل کنید و به ۲۹ ابزار واقعی تحقیق کلمه، Xmind، لینک‌واچ و آنالیز سئو داخل چت دسترسی داشته باشید.</p>
+                </details>
+                <details class="ds-card hm-faq-item">
+                    <summary>اگر وسط دوره بخواهم به بسته سازمانی ارتقا دهم چه می‌شود؟ <i class="fas fa-chevron-down"></i></summary>
+                    <p>در کیوردچی امکان ارتقا در زمان اشتراک فعال وجود دارد و هزینه روزهای باقیمانده بسته قبلی شما به صورت خودکار محاسبه و کسر می‌شود.</p>
+                </details>
+            </div>
+
+            <div class="hm-news" data-ds-reveal>
+                <img class="hm-news-bot" src="prototype/bot/ajebhom-wink.webp" alt="" width="320" height="320" loading="lazy" aria-hidden="true" />
+                <div>
+                    <h2 class="ds-h2 hm-news-title">خبرنامه ایمیلی <span>کیوردچی</span> مزاحمتون نیست</h2>
+                    <p class="hm-news-text">ممکنه مقاله کاربردی بنویسیم یا پیشنهاد ویژه جشنواره‌ای داشته باشیم؛ دلمون نمیاد بهتون اطلاع ندیم!</p>
+                </div>
+                <form class="hm-news-form" action="#Faq" method="post">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <input type="email" name="email" class="newsletter-input-box" placeholder="ایمیل خود را وارد کنید (مثلاً name@company.ir)" dir="auto" required />
+                    <button type="submit" class="submit-newsletter-btn ds-btn ds-btn-white">ثبت‌نام در خبرنامه</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="ds-footer">
+    <div class="ds-container">
+        <div class="ds-footer-grid">
+            <div class="ds-footer-brand">
+                <img class="ds-day" src="prototype/img/logo/logo-day.svg" alt="کیوردچی" />
+                <img class="ds-night" src="prototype/img/logo/logo-night.svg" alt="کیوردچی" />
+                <h3>درباره <span class="colored-text">کیوردچی</span></h3>
+                <p>پلتفرم جامع تحقیق کلمات کلیدی فارسی، تحلیل رقبا، پایش بک‌لینک، رصد برند در هوش مصنوعی و تولید محتوای سئو.</p>
+                <div class="ds-footer-socials" aria-label="شبکه‌های اجتماعی">
+                    <a href="#top" aria-label="اینستاگرام" data-kc-title="اینستاگرام کیوردچی" data-kc-info="لینک شبکه‌های اجتماعی در نسخه نهایی از کامپوننت SocialLinksComponent خوانده می‌شود."><i class="fab fa-instagram"></i></a>
+                    <a href="#top" aria-label="تلگرام" data-kc-title="تلگرام کیوردچی" data-kc-info="لینک کانال تلگرام در نسخه نهایی از پایگاه داده بارگذاری می‌شود."><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#top" aria-label="لینکدین" data-kc-title="لینکدین کیوردچی" data-kc-info="لینک صفحه لینکدین در نسخه نهایی از پایگاه داده بارگذاری می‌شود."><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4>محصولات اصلی</h4>
+                <ul>
+                    <li><a href="#top">تحقیق کلمات کلیدی</a></li>
+                    <li><a href="#AiSuite">پایش بک‌لینک لینک‌واچ</a></li>
+                    <li><a href="#AiSuite">AI برند مانیتور (GEO)</a></li>
+                    <li><a href="#AiSuite">تولید محتوای هوشمند SEO</a></li>
+                    <li><a href="#AiSuite">تولید خبر هوشمند</a></li>
+                    <li><a href="#Pricing">تعرفه و بسته‌ها</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>ابزارهای رایگان و راهنما</h4>
+                <ul>
+                    <li><a href="#FreeTools">آنالیز سئوی سایت</a></li>
+                    <li><a href="#FreeTools">رادار الگوریتم گوگل</a></li>
+                    <li><a href="#FreeTools">ترند گوگل ایران</a></li>
+                    <li><a href="#FreeTools">ترند دیجی‌کالا، باسلام و ترب</a></li>
+                    <li><a href="#AiSuite">اتصال MCP به Claude و ChatGPT</a></li>
+                    <li><a href="#Learn">ویدیوی آموزش ۲۱ دقیقه‌ای</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>اعتماد، قوانین و مجوزها</h4>
+                <ul>
+                    <li><a href="#Faq" data-kc-title="حریم خصوصی MCP" data-kc-info="مسیر حریم خصوصی MCP در نسخه نهایی: /mcp-privacy">حریم خصوصی MCP</a></li>
+                    <li><a href="#Faq">سوالات متداول</a></li>
+                    <li><a href="#Learn">تجربه کاربران</a></li>
+                </ul>
+                <div class="ds-footer-trust" aria-label="نمادهای اعتماد">
+                    <img src="prototype/img/trust/enamad.png" alt="نماد اعتماد الکترونیکی" />
+                    <img src="prototype/img/trust/samandehi.png" alt="نشان ملی ثبت رسانه‌های دیجیتال" />
+                    <img src="prototype/img/trust/etehadie.png" alt="عضو اتحادیه کسب‌وکارهای مجازی" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ds-footer-bar">
+        <div class="ds-container ds-footer-bottom">
+            <img src="prototype/img/logo/logo-white.svg" alt="کیوردچی" class="ds-footer-bar-logo" />
+            <span>طراحی آزمایشی نمونه اولیه کیوردچی — فاز اول (مسیر <code class="ds-mono" dir="ltr">/prototype</code>)</span>
+            <button type="button" class="ds-top go-top-btn" data-ds-top>
+                <i class="fas fa-chevron-up"></i> بازگشت به بالا
+            </button>
+        </div>
+    </div>
+</footer>
+
+<!-- متن‌های دیالوگ دستیار هوش مصنوعی -->
+<div id="AjbSayText" hidden
+     data-success="انجام شد"
+     data-error="خطا"
+     data-warning="توجه"
+     data-info="نمونه اولیه"
+     data-confirm="آیا مطمئن هستید؟"
+     data-wait="لطفاً کمی صبر کنید…"
+     data-ok="متوجه شدم"
+     data-yes="بله"
+     data-cancel="انصراف"
+     data-close="بستن"></div>
+
+<!-- داده‌های تور آشنایی دستیار هوش مصنوعی روی صفحه اصلی -->
+<div id="hm-tour-data" hidden
+     data-next="بعدی"
+     data-back="قبلی"
+     data-skip="بستن تور"
+     data-close="بستن"
+     data-launch="تور سریع کیوردچی"
+     data-start="شروع تور"
+     data-later="بعداً می‌بینم"
+     data-go="بزن بریم!">
+    <i data-kind="hello"
+       data-title="سلام! به نسخه بازطراحی‌شده کیوردچی خوش آمدید"
+       data-body="من دستیار بصری کیوردچی هستم. در کمتر از یک دقیقه کنسول جدید جستجو و منوی ابزارها را با هم مرور می‌کنیم."></i>
+    <i data-target=".hm-tabs"
+       data-title="۸ پلتفرم واقعی در یک کنسول"
+       data-body="از گوگل و SearchGPT تا دیجی‌کالا، باسلام، ترب، Long Tail، یوتیوب و اینستاگرام — کافی است روی هر تب بروید."></i>
+    <i data-target="[data-search-type='Google']"
+       data-title="تحقیق کلمات گوگل"
+       data-body="عبارات پیشنهادی، فیلتر نیت کاربر، نمای جدولی و امکان استعلام حجم و سختی از کیف پول."></i>
+    <i data-target="[data-search-type='Digikala']"
+       data-title="موتورهای فروشگاهی ایران"
+       data-body="کلمات واقعی تایپ‌شده توسط خریداران در دیجی‌کالا، باسلام و ترب را مستقیم استخراج کنید."></i>
+    <i data-target=".hm-search-row"
+       data-title="باکس جستجوی هوشمند"
+       data-body="هر کلمه‌ای بنویسید، جدول پیش‌نمایش و درخت کلمات کناره صفحه بلافاصله با آن به‌روزرسانی می‌شوند."></i>
+    <i data-target=".ds-nav [data-nav='services']"
+       data-media="(min-width: 1200px)"
+       data-title="اکوسیستم سئو و هوش مصنوعی"
+       data-body="لینک‌واچ، AI برند مانیتور، نقشه محتوای Xmind و ۲۹ ابزار MCP در این منو دسترس‌پذیرند."></i>
+    <i data-target=".ds-burger"
+       data-media="(max-width: 1199.98px)"
+       data-title="منوی کامل ابزارها در موبایل"
+       data-body="تمام سرویس‌های سئو، تولید محتوا و ابزارهای رایگان در کشوی موبایل با چیدمان یکسان قرار دارند."></i>
+    <i data-kind="end"
+       data-title="آماده شروع هستید!"
+       data-body="هر زمان خواستید با دکمه شناور پایین صفحه یا دکمه بالای صفحه می‌توانید این تور را دوباره اجرا کنید."></i>
+</div>
+
+<script src="prototype/js/jquery.min.js"></script>
+<script src="prototype/js/popper.min.js"></script>
+<script src="prototype/js/bootstrap.min.js"></script>
+<script src="prototype/js/gsap.min.js"></script>
+<script src="prototype/js/ds.js"></script>
+<script src="prototype/js/ajebhom-actor.js"></script>
+<script src="prototype/js/ajb-say.js"></script>
+<script src="prototype/js/home.js"></script>
+<script src="prototype/js/hero-tree.js"></script>
+<script src="prototype/js/hero-robot.js"></script>
+<script src="prototype/js/hero-tour.js"></script>
+<script src="prototype/js/home-bot.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+/* ============================================================
+   "Ajebhom says" (ajb-say.js): the site's messages. A window comes out of Ajebhom's mouth as a speech bubble;
+   a quick message is Ajebhom's head peeking from the corner. Each kind its own colour (--as-c) and pose.
+   On the design base (ds.css tokens). Classes start with as-.
+   ============================================================ */
+
+html.as-lock {
+    overflow: hidden;
+}
+
+.as-success { --as-c: #2FA84F; --as-soft: var(--ds-ok-soft); --as-glow: rgba(47, 168, 79, 0.35); }
+.as-error { --as-c: var(--ds-red); --as-soft: var(--ds-red-soft); --as-glow: rgba(201, 29, 19, 0.35); }
+.as-warning { --as-c: #E39400; --as-soft: var(--ds-warn-soft); --as-glow: rgba(227, 148, 0, 0.35); }
+.as-info { --as-c: #2F7BD9; --as-soft: var(--ds-blue-soft); --as-glow: rgba(47, 123, 217, 0.35); }
+.as-confirm { --as-c: var(--ds-red); --as-soft: var(--ds-tint); --as-glow: rgba(201, 29, 19, 0.3); }
+.as-wait { --as-c: #8B8F98; --as-soft: var(--ds-soft); --as-glow: rgba(0, 0, 0, 0.15); }
+
+/* ============================================================
+   THE WINDOW
+   ============================================================ */
+.as-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    font-family: var(--ds-font);
+}
+
+.as-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 13, 14, 0.5);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.as-layer.is-on .as-scrim {
+    opacity: 1;
+}
+
+/* Ajebhom and its bubble, at the bottom middle of the screen */
+.as-stage {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: min(460px, calc(100vw - 32px));
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Ajebhom rises from the bottom edge, its feet out of sight */
+.as-bot {
+    position: relative;
+    z-index: 2;
+    width: 200px;
+    height: 158px;
+    transform: translateY(115%);
+    transition: transform .42s cubic-bezier(.2, .9, .3, 1.15);
+}
+
+.as-layer.is-on .as-bot {
+    transform: none;
+}
+
+.as-bot .ab-actor {
+    position: relative;
+    margin: 0 auto;
+}
+
+/* the bubble grows out of its mouth (the tail's tip), and goes back in */
+.as-bubble {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin-bottom: -30px;
+    padding: 42px 26px 22px;
+    border-radius: 26px;
+    border: 1px solid var(--ds-line);
+    border-top: 4px solid var(--as-c);
+    background: linear-gradient(180deg, var(--as-soft) 0, var(--ds-surface) 110px);
+    background-color: var(--ds-surface);
+    box-shadow: var(--ds-shadow-lg);
+    text-align: center;
+    transform-origin: 50% calc(100% + 20px);
+    transform: translateY(40px) scale(.08);
+    opacity: 0;
+    transition: transform .22s ease-in, opacity .18s ease-in;
+}
+
+.as-layer.is-talk .as-bubble {
+    transform: none;
+    opacity: 1;
+    transition: transform .46s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+}
+
+    /* the tail, down to Ajebhom's face */
+    .as-bubble::after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        left: 50%;
+        width: 24px;
+        height: 24px;
+        margin-left: -12px;
+        background: var(--ds-surface);
+        border-right: 1px solid var(--ds-line);
+        border-bottom: 1px solid var(--ds-line);
+        transform: rotate(45deg);
+    }
+
+.as-bubble:focus {
+    outline: none;
+}
+
+.as-bubble.is-shake {
+    animation: as-shake .5s ease;
+}
+
+@keyframes as-shake {
+    15%, 55% { transform: translateX(-9px); }
+    35%, 75% { transform: translateX(9px); }
+    90% { transform: translateX(-3px); }
+}
+
+/* the kind's sign, on the bubble's top edge */
+.as-badge {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 58px;
+    height: 58px;
+    margin-left: -29px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--as-c);
+    color: #FFF;
+    font-size: 22px;
+    box-shadow: 0 0 0 6px var(--ds-surface), 0 12px 24px var(--as-glow);
+}
+
+.as-wait .as-badge > i {
+    animation: as-spin 1s linear infinite;
+}
+
+@keyframes as-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* success: sparks fly out of the sign */
+.as-sparks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+    .as-sparks i {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 7px;
+        height: 7px;
+        margin: -3.5px;
+        border-radius: 50%;
+        background: var(--as-c);
+        opacity: 0;
+    }
+
+        .as-sparks i:nth-child(2n) {
+            background: #F2B04C;
+        }
+
+.as-badge.is-burst .as-sparks i {
+    animation: as-spark .7s cubic-bezier(.2, .8, .3, 1) forwards;
+}
+
+.as-sparks i:nth-child(1) { --a: 0deg; }
+.as-sparks i:nth-child(2) { --a: 60deg; }
+.as-sparks i:nth-child(3) { --a: 120deg; }
+.as-sparks i:nth-child(4) { --a: 180deg; }
+.as-sparks i:nth-child(5) { --a: 240deg; }
+.as-sparks i:nth-child(6) { --a: 300deg; }
+
+@keyframes as-spark {
+    0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); }
+    100% { opacity: 0; transform: rotate(var(--a)) translateY(-48px) scale(.4); }
+}
+
+.as-title {
+    margin: 0 !important;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ds-ink);
+}
+
+.as-text {
+    max-width: 380px;
+    margin: 6px auto 0 !important;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ds-text);
+}
+
+    .as-text[hidden] {
+        display: none;
+    }
+
+/* waiting: three dots */
+.as-dots {
+    display: none;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.as-wait .as-dots {
+    display: flex;
+}
+
+.as-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--as-c);
+    animation: as-dot 1s ease-in-out infinite;
+}
+
+    .as-dots i:nth-child(2) { animation-delay: .15s; }
+    .as-dots i:nth-child(3) { animation-delay: .3s; }
+
+@keyframes as-dot {
+    50% { transform: translateY(-5px); opacity: .4; }
+}
+
+.as-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+    .as-actions[hidden] {
+        display: none;
+    }
+
+    .as-actions .ds-btn {
+        min-width: 120px;
+    }
+
+    /* the main button in the kind's colour */
+    .as-actions .ds-btn-primary {
+        background: var(--as-c);
+        box-shadow: 0 10px 22px var(--as-glow);
+    }
+
+        .as-actions .ds-btn-primary:hover {
+            filter: brightness(.92);
+        }
+
+    .as-actions .as-danger {
+        background: var(--ds-red);
+        color: #FFF !important;
+        box-shadow: 0 10px 22px rgba(201, 29, 19, 0.3);
+    }
+
+.as-x {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--ds-soft);
+    color: var(--ds-muted);
+    cursor: pointer;
+}
+
+    .as-x:hover {
+        color: var(--ds-ink);
+    }
+
+    .as-x[hidden] {
+        display: none;
+    }
+
+/* ============================================================
+   QUICK MESSAGES: Ajebhom's head peeks from the corner
+   ============================================================ */
+.as-shelf {
+    position: fixed;
+    bottom: 18px;
+    inset-inline-start: 18px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+    font-family: var(--ds-font);
+}
+
+.as-toast {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(380px, calc(100vw - 36px));
+    padding: 10px 44px 10px 10px;
+    border-radius: 18px;
+    border: 1px solid var(--ds-line);
+    border-inline-start: 4px solid var(--as-c);
+    background: var(--ds-surface);
+    box-shadow: var(--ds-shadow-md);
+    overflow: hidden;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateX(-110%);
+    transition: transform .42s cubic-bezier(.2, .9, .3, 1.1), opacity .3s ease, margin .3s ease, max-height .3s ease;
+    max-height: 140px;
+}
+
+html[dir="rtl"] .as-toast {
+    padding: 10px 10px 10px 44px;
+    transform: translateX(110%);
+}
+
+    .as-toast.is-in {
+        opacity: 1;
+        transform: none;
+    }
+
+    .as-toast.is-out {
+        opacity: 0;
+        max-height: 0;
+        margin-top: -10px;
+        padding-block: 0;
+        transform: translateY(10px);
+    }
+
+/* the head: a round window on Ajebhom's face */
+.as-head {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--as-soft);
+    box-shadow: inset 0 0 0 2px var(--as-c);
+    transform: scale(.4);
+    transition: transform .4s cubic-bezier(.34, 1.56, .64, 1) .15s;
+}
+
+    .as-head img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 10%;
+        transform: scale(1.7);
+        transform-origin: 50% 18%;
+    }
+
+.as-toast.is-in .as-head {
+    transform: none;
+}
+
+.as-toast-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ds-ink);
+}
+
+    .as-toast-text i {
+        margin-inline-end: 4px;
+        color: var(--as-c);
+        font-size: 12px;
+    }
+
+.as-toast-x {
+    position: absolute;
+    top: 8px;
+    inset-inline-end: 8px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--ds-muted);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+    .as-toast-x:hover {
+        background: var(--ds-soft);
+        color: var(--ds-ink);
+    }
+
+/* how long it stays: a line that runs out (it waits while the pointer is on it) */
+.as-toast-bar {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--as-c);
+    opacity: .7;
+    transform-origin: left;
+    animation: as-life 4.5s linear forwards;
+}
+
+html[dir="rtl"] .as-toast-bar {
+    transform-origin: right;
+}
+
+.as-toast.is-held .as-toast-bar {
+    animation-play-state: paused;
+}
+
+@keyframes as-life {
+    to { transform: scaleX(0); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 575px) {
+    .as-bubble {
+        padding: 40px 18px 20px;
+    }
+
+    .as-shelf {
+        inset-inline: 12px;
+        bottom: 12px;
+    }
+
+    .as-toast {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .as-scrim,
+    .as-bot,
+    .as-bubble,
+    .as-layer.is-talk .as-bubble,
+    .as-toast,
+    .as-head {
+        transition: none;
+    }
+
+    .as-bubble.is-shake,
+    .as-badge.is-burst .as-sparks i,
+    .as-wait .as-badge > i,
+    .as-dots i,
+    .as-toast-bar {
+        animation: none;
+    }
+}
