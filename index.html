@@ -990,695 +990,572 @@
         </div>
     </section>
 
-    <!-- Subscription plans and service explorer -->
-    <section class="ds-section ds-section-soft pricing-section" id="Pricing" aria-labelledby="kcPricingTitle">
-        <div class="ds-container">
-            <div class="ds-head">
-                <h2 class="ds-h2" id="kcPricingTitle">بسته‌های <span class="colored-text">اشتراک کیوردچی</span></h2>
-                <p class="ds-lead">بسته‌ها را بر اساس تعداد کاربران هم‌زمان، سقف جستجو و اعتبار ابزارها مقایسه کنید.</p>
-            </div>
-
-            <aside class="ds-card kc-trial-card" aria-labelledby="kcTrialTitle">
-                <div class="kc-trial-ticket" aria-hidden="true"><b>۳</b><span>روز رایگان</span></div>
-                <div class="kc-trial-text">
-                    <h3 id="kcTrialTitle">قبل از خرید، کیوردچی را رایگان تجربه کنید!</h3>
-                    <p>سه روز رایگان، تحقیق کلمات کلیدی و ابزارهای برنامه‌ریزی و تحلیل را امتحان کنید.</p>
-                </div>
-                <button type="button" class="ds-btn ds-btn-ghost" data-kc-title="اشتراک آزمایشی سه‌روزه" data-kc-info="با ثبت‌نام، سه روز به امکانات پریمیوم تحقیق کلمات کلیدی دسترسی دارید. فعال‌سازی این هدیه در نسخهٔ اصلی انجام می‌شود.">
-                    شروع استفاده رایگان <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                </button>
-            </aside>
-
-
-            <div class="kc-plans-block" id="kcPricingPlans">
-                <div class="kc-pricing-period">
-                    <h3>دورهٔ اشتراک</h3>
-                    <fieldset class="ds-seg kc-period-switch">
-                        <legend class="visually-hidden">دوره اشتراک</legend>
-                            <label>
-                                <input class="visually-hidden" type="radio" name="kc-billing-period" value="1"
-                                       checked="checked" aria-controls="kcPlanCards kcCompareTable" />
-                                <span>&#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;</span>
-                            </label>
-                            <label>
-                                <input class="visually-hidden" type="radio" name="kc-billing-period" value="3" aria-controls="kcPlanCards kcCompareTable" />
-                                <span>&#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;</span>
-                            </label>
-                    </fieldset>
-                    <span class="visually-hidden" data-pricing-status role="status"></span>
-                </div>
-
-                <details class="hm-compare-box">
-                    <summary class="hm-compare-toggle">
-                        <i class="fas fa-table" aria-hidden="true"></i>
-                        جدول مقایسهٔ سه بسته <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="ds-card hm-compare-card hm-compare-wrap">
-                        <div class="hm-compare-scroll" tabindex="0" role="region" aria-label="جدول مقایسه بسته‌ها">
-                            <table class="hm-compare-table" id="kcCompareTable">
-                                <caption class="visually-hidden">مقایسهٔ امکانات و مبالغ بسته‌ها در دورهٔ انتخاب‌شده</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">ویژگی</th>
-                                            <th scope="col">&#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631;</th>
-                                            <th scope="col" class="is-best-col">&#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</th>
-                                            <th scope="col">&#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</th>
-                                    </tr>
-                                </thead>
-                                    <tbody data-pricing-months="1">
-                                            <tr>
-                                                <th scope="row">&#x642;&#x6CC;&#x645;&#x62A; &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;</th>
-                                                    <td>&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td class="is-best-col">&#x6F6;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td>&#x6F1;&#x66C;&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x6A9;&#x627;&#x631;&#x628;&#x631; &#x647;&#x645;&#x200C;&#x632;&#x645;&#x627;&#x646;</th>
-                                                    <td>&#x6F1;</td>
-                                                    <td class="is-best-col">&#x6F2;</td>
-                                                    <td>&#x6F3;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x62F;&#x642;&#x6CC;&#x642;&#x647;</th>
-                                                    <td>&#x6F2;</td>
-                                                    <td class="is-best-col">&#x6F3;</td>
-                                                    <td>&#x6F9;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x633;&#x627;&#x639;&#x62A;</th>
-                                                    <td>&#x6F2;&#x6F0;</td>
-                                                    <td class="is-best-col">&#x6F3;&#x6F0;</td>
-                                                    <td>&#x6F9;&#x6F0;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x631;&#x648;&#x632;</th>
-                                                    <td>&#x6F3;&#x6F0;&#x6F0;</td>
-                                                    <td class="is-best-col">&#x6F6;&#x6F0;&#x6F0;</td>
-                                                    <td>&#x6F1;&#x66C;&#x6F8;&#x6F0;&#x6F0;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</th>
-                                                    <td>&#x646;&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td>&#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x627;&#x639;&#x62A;&#x628;&#x627;&#x631; &#x645;&#x634;&#x62A;&#x631;&#x6A9; &#x62A;&#x648;&#x644;&#x6CC;&#x62F; &#x645;&#x62D;&#x62A;&#x648;&#x627;&#x60C; &#x62E;&#x628;&#x631; &#x648; &#x633;&#x646;&#x627;&#x631;&#x6CC;&#x648;&#x6CC; &#x627;&#x6CC;&#x646;&#x633;&#x62A;&#x627;&#x6AF;&#x631;&#x627;&#x645;</th>
-                                                    <td>&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                                    <td class="is-best-col">&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                                    <td>&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x644;&#x6CC;&#x646;&#x6A9;&#x200C;&#x648;&#x627;&#x686;</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x6F1; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                                    <td>&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x627;&#x631;&#x62A;&#x642;&#x627; &#x628;&#x627; &#x6A9;&#x633;&#x631; &#x631;&#x648;&#x632;&#x647;&#x627;&#x6CC; &#x628;&#x627;&#x642;&#x6CC;&#x645;&#x627;&#x646;&#x62F;&#x647;</th>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC;</th>
-                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x62A;&#x6CC;&#x6A9;&#x62A;&#x6CC;</td>
-                                                    <td class="is-best-col">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
-                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</th>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</th>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">AI Brand Monitor</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                            </tr>
-                                    </tbody>
-                                    <tbody data-pricing-months="3" hidden="hidden">
-                                            <tr>
-                                                <th scope="row">&#x642;&#x6CC;&#x645;&#x62A; &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;</th>
-                                                    <td>&#x6F5;&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td class="is-best-col">&#x6F1;&#x66C;&#x6F5;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td>&#x6F2;&#x66C;&#x6F9;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x635;&#x631;&#x641;&#x647;&#x200C;&#x62C;&#x648;&#x6CC;&#x6CC; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;</th>
-                                                    <td>&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td class="is-best-col">&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td>&#x6F7;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x6A9;&#x627;&#x631;&#x628;&#x631; &#x647;&#x645;&#x200C;&#x632;&#x645;&#x627;&#x646;</th>
-                                                    <td>&#x6F1;</td>
-                                                    <td class="is-best-col">&#x6F2;</td>
-                                                    <td>&#x6F3;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x62F;&#x642;&#x6CC;&#x642;&#x647;</th>
-                                                    <td>&#x6F2;</td>
-                                                    <td class="is-best-col">&#x6F3;</td>
-                                                    <td>&#x6F9;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x633;&#x627;&#x639;&#x62A;</th>
-                                                    <td>&#x6F2;&#x6F0;</td>
-                                                    <td class="is-best-col">&#x6F3;&#x6F0;</td>
-                                                    <td>&#x6F9;&#x6F0;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x633;&#x642;&#x641; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x62F;&#x631; &#x631;&#x648;&#x632;</th>
-                                                    <td>&#x6F3;&#x6F0;&#x6F0;</td>
-                                                    <td class="is-best-col">&#x6F6;&#x6F0;&#x6F0;</td>
-                                                    <td>&#x6F1;&#x66C;&#x6F8;&#x6F0;&#x6F0;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</th>
-                                                    <td>&#x646;&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                                    <td>&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x627;&#x639;&#x62A;&#x628;&#x627;&#x631; &#x645;&#x634;&#x62A;&#x631;&#x6A9; &#x62A;&#x648;&#x644;&#x6CC;&#x62F; &#x645;&#x62D;&#x62A;&#x648;&#x627;&#x60C; &#x62E;&#x628;&#x631; &#x648; &#x633;&#x646;&#x627;&#x631;&#x6CC;&#x648;&#x6CC; &#x627;&#x6CC;&#x646;&#x633;&#x62A;&#x627;&#x6AF;&#x631;&#x627;&#x645;</th>
-                                                    <td>&#x6F1;&#x6F0; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                                    <td class="is-best-col">&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                                    <td>&#x6F4;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x644;&#x6CC;&#x646;&#x6A9;&#x200C;&#x648;&#x627;&#x686;</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x6F2; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                                    <td>&#x6F6; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x627;&#x631;&#x62A;&#x642;&#x627; &#x628;&#x627; &#x6A9;&#x633;&#x631; &#x631;&#x648;&#x632;&#x647;&#x627;&#x6CC; &#x628;&#x627;&#x642;&#x6CC;&#x645;&#x627;&#x646;&#x62F;&#x647;</th>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC;</th>
-                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x62A;&#x6CC;&#x6A9;&#x62A;&#x6CC;</td>
-                                                    <td class="is-best-col">&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
-                                                    <td>&#x67E;&#x634;&#x62A;&#x6CC;&#x628;&#x627;&#x646;&#x6CC; &#x6F2;&#x6F4; &#x633;&#x627;&#x639;&#x62A;&#x647;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</th>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</th>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td class="is-best-col">&#x62F;&#x627;&#x631;&#x62F;</td>
-                                                    <td>&#x62F;&#x627;&#x631;&#x62F;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">AI Brand Monitor</th>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td class="is-best-col">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                                    <td>&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</td>
-                                            </tr>
-                                    </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </details>
-
-                <div class="kc-plan-grid" id="kcPlanCards">
-                        <article class="ds-card kc-plan" aria-labelledby="kc-plan-starter">
-                            <header class="kc-plan-header">
-                                <div class="kc-plan-title">
-                                    <span class="kc-plan-icon" aria-hidden="true"><i class="fas fa-user"></i></span>
-                                    <div>
-                                        <h4 id="kc-plan-starter">&#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631;</h4>
-                                        <span class="kc-plan-users">&#x6F1; کاربر هم‌زمان</span>
-                                    </div>
-                                </div>
-                                    <div class="kc-plan-offer" data-pricing-months="1">
-                                        <p class="kc-plan-price"><bdi>&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
-                                        <p class="kc-plan-term">
-                                            <span>برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647;</span>
-                                        </p>
-                                        <button type="button" class="ds-btn ds-btn-ghost"
-                                                data-kc-title="بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;"
-                                                data-kc-info="مبلغ این بسته برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647; برابر با &#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
-                                            انتخاب بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                                    <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
-                                        <p class="kc-plan-price"><bdi>&#x6F5;&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
-                                        <p class="kc-plan-term">
-                                            <span>برای &#x633;&#x647; &#x645;&#x627;&#x647;</span>
-                                                <strong>&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; صرفه‌جویی</strong>
-                                        </p>
-                                        <button type="button" class="ds-btn ds-btn-ghost"
-                                                data-kc-title="بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;"
-                                                data-kc-info="مبلغ این بسته برای &#x633;&#x647; &#x645;&#x627;&#x647; برابر با &#x6F5;&#x6F5;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
-                                            انتخاب بسته &#x627;&#x633;&#x62A;&#x627;&#x631;&#x62A;&#x631; <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                            </header>
-
-                            <div class="kc-plan-cashback">
-                                <i class="fas fa-wallet" aria-hidden="true"></i>
-                                <span>&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</span>
-                                    <strong data-pricing-months="1">
-                                        &#x646;&#x62F;&#x627;&#x631;&#x62F;
-                                    </strong>
-                                    <strong data-pricing-months="3" hidden="hidden">
-                                        &#x646;&#x62F;&#x627;&#x631;&#x62F;
-                                    </strong>
-                            </div>
-
-                            <div class="kc-plan-search">
-                                <h5>تحقیق کلمه کلیدی <strong class="kc-included">نامحدود</strong></h5>
-                                <p>حداکثر &#x6F2; در دقیقه، &#x6F2;&#x6F0; در ساعت و &#x6F3;&#x6F0;&#x6F0; در روز</p>
-                            </div>
-
-                            <dl class="kc-plan-features">
-                                <div>
-                                    <dt>اعتبار تولید محتوا</dt>
-                                    <dd>
-                                            <span class="kc-quota" data-pricing-months="1">&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                            <span class="kc-quota" data-pricing-months="3" hidden="hidden">&#x6F1;&#x6F0; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                    </dd>
-                                    <dd class="kc-feature-note"><small>مشترک بین مقاله، خبر و سناریوی اینستاگرام · امکان خرید اعتبار بیشتر</small></dd>
-                                </div>
-                                <div class="kc-plan-feature-linkwatch">
-                                    <dt>لینک‌واچ</dt>
-                                    <dd>
-                                            <span data-pricing-months="1">
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                            </span>
-                                            <span data-pricing-months="3" hidden="hidden">
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                            </span>
-                                    </dd>
-                                </div>
-                                    <div>
-                                        <dt>&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</dt>
-                                        <dd>
-                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</dt>
-                                        <dd>
-                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                            <dd class="kc-feature-note"><small class="kc-metrics-note">با اشتراک، جستجوی ماهانه نامحدود است. هزینهٔ هر استعلام حجم و سختی از کیف پول کسر می‌شود.</small></dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>AI Brand Monitor</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                    </div>
-                            </dl>
-                        </article>
-                        <article class="ds-card kc-plan kc-plan-recommended" aria-labelledby="kc-plan-duo">
-                            <header class="kc-plan-header">
-                                <div class="kc-plan-title">
-                                    <span class="kc-plan-icon" aria-hidden="true"><i class="fas fa-user-friends"></i></span>
-                                    <div>
-                                        <h4 id="kc-plan-duo">&#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</h4>
-                                        <span class="kc-plan-users">&#x6F2; کاربر هم‌زمان</span>
-                                    </div>
-                                        <span class="kc-plan-pick"><i class="fas fa-star" aria-hidden="true"></i> پیشنهاد کیوردچی</span>
-                                </div>
-                                    <div class="kc-plan-offer" data-pricing-months="1">
-                                        <p class="kc-plan-price"><bdi>&#x6F6;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
-                                        <p class="kc-plan-term">
-                                            <span>برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647;</span>
-                                        </p>
-                                        <button type="button" class="ds-btn ds-btn-primary"
-                                                data-kc-title="بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;"
-                                                data-kc-info="مبلغ این بسته برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647; برابر با &#x6F6;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
-                                            انتخاب بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                                    <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
-                                        <p class="kc-plan-price"><bdi>&#x6F1;&#x66C;&#x6F5;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
-                                        <p class="kc-plan-term">
-                                            <span>برای &#x633;&#x647; &#x645;&#x627;&#x647;</span>
-                                                <strong>&#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; صرفه‌جویی</strong>
-                                        </p>
-                                        <button type="button" class="ds-btn ds-btn-primary"
-                                                data-kc-title="بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;"
-                                                data-kc-info="مبلغ این بسته برای &#x633;&#x647; &#x645;&#x627;&#x647; برابر با &#x6F1;&#x66C;&#x6F5;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
-                                            انتخاب بسته &#x62F;&#x648; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                            </header>
-
-                            <div class="kc-plan-cashback has-cashback">
-                                <i class="fas fa-wallet" aria-hidden="true"></i>
-                                <span>&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</span>
-                                    <strong data-pricing-months="1">
-                                        &#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
-                                    </strong>
-                                    <strong data-pricing-months="3" hidden="hidden">
-                                        &#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
-                                    </strong>
-                            </div>
-
-                            <div class="kc-plan-search">
-                                <h5>تحقیق کلمه کلیدی <strong class="kc-included">نامحدود</strong></h5>
-                                <p>حداکثر &#x6F3; در دقیقه، &#x6F3;&#x6F0; در ساعت و &#x6F6;&#x6F0;&#x6F0; در روز</p>
-                            </div>
-
-                            <dl class="kc-plan-features">
-                                <div>
-                                    <dt>اعتبار تولید محتوا</dt>
-                                    <dd>
-                                            <span class="kc-quota" data-pricing-months="1">&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                            <span class="kc-quota" data-pricing-months="3" hidden="hidden">&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                    </dd>
-                                    <dd class="kc-feature-note"><small>مشترک بین مقاله، خبر و سناریوی اینستاگرام · امکان خرید اعتبار بیشتر</small></dd>
-                                </div>
-                                <div class="kc-plan-feature-linkwatch">
-                                    <dt>لینک‌واچ</dt>
-                                    <dd>
-                                            <span data-pricing-months="1">
-                                                <span class="kc-quota">&#x6F1; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                                    <small>امکان خرید اعتبار بیشتر</small>
-                                            </span>
-                                            <span data-pricing-months="3" hidden="hidden">
-                                                <span class="kc-quota">&#x6F2; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                                    <small>امکان خرید اعتبار بیشتر</small>
-                                            </span>
-                                    </dd>
-                                </div>
-                                    <div>
-                                        <dt>&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</dt>
-                                        <dd>
-                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</dt>
-                                        <dd>
-                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                            <dd class="kc-feature-note"><small class="kc-metrics-note">با اشتراک، جستجوی ماهانه نامحدود است. هزینهٔ هر استعلام حجم و سختی از کیف پول کسر می‌شود.</small></dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>AI Brand Monitor</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                    </div>
-                            </dl>
-                        </article>
-                        <article class="ds-card kc-plan" aria-labelledby="kc-plan-trio">
-                            <header class="kc-plan-header">
-                                <div class="kc-plan-title">
-                                    <span class="kc-plan-icon" aria-hidden="true"><i class="fas fa-users"></i></span>
-                                    <div>
-                                        <h4 id="kc-plan-trio">&#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647;</h4>
-                                        <span class="kc-plan-users">&#x6F3; کاربر هم‌زمان</span>
-                                    </div>
-                                </div>
-                                    <div class="kc-plan-offer" data-pricing-months="1">
-                                        <p class="kc-plan-price"><bdi>&#x6F1;&#x66C;&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
-                                        <p class="kc-plan-term">
-                                            <span>برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647;</span>
-                                        </p>
-                                        <button type="button" class="ds-btn ds-btn-ghost"
-                                                data-kc-title="بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x6CC;&#x6A9;&#x200C;&#x645;&#x627;&#x647;&#x647;"
-                                                data-kc-info="مبلغ این بسته برای &#x6CC;&#x6A9; &#x645;&#x627;&#x647; برابر با &#x6F1;&#x66C;&#x6F2;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
-                                            انتخاب بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                                    <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
-                                        <p class="kc-plan-price"><bdi>&#x6F2;&#x66C;&#x6F9;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0;</bdi> تومان</p>
-                                        <p class="kc-plan-term">
-                                            <span>برای &#x633;&#x647; &#x645;&#x627;&#x647;</span>
-                                                <strong>&#x6F7;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; صرفه‌جویی</strong>
-                                        </p>
-                                        <button type="button" class="ds-btn ds-btn-ghost"
-                                                data-kc-title="بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; · &#x627;&#x634;&#x62A;&#x631;&#x627;&#x6A9; &#x633;&#x647;&#x200C;&#x645;&#x627;&#x647;&#x647;"
-                                                data-kc-info="مبلغ این بسته برای &#x633;&#x647; &#x645;&#x627;&#x647; برابر با &#x6F2;&#x66C;&#x6F9;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646; است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
-                                            انتخاب بسته &#x633;&#x647; &#x6A9;&#x627;&#x631;&#x628;&#x631;&#x647; <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                            </header>
-
-                            <div class="kc-plan-cashback has-cashback">
-                                <i class="fas fa-wallet" aria-hidden="true"></i>
-                                <span>&#x6A9;&#x634;&#x200C;&#x628;&#x6A9; &#x628;&#x647; &#x6A9;&#x6CC;&#x641; &#x67E;&#x648;&#x644;</span>
-                                    <strong data-pricing-months="1">
-                                        &#x6F1;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
-                                    </strong>
-                                    <strong data-pricing-months="3" hidden="hidden">
-                                        &#x6F3;&#x6F0;&#x6F0;&#x66C;&#x6F0;&#x6F0;&#x6F0; &#x62A;&#x648;&#x645;&#x627;&#x646;
-                                    </strong>
-                            </div>
-
-                            <div class="kc-plan-search">
-                                <h5>تحقیق کلمه کلیدی <strong class="kc-included">نامحدود</strong></h5>
-                                <p>حداکثر &#x6F9; در دقیقه، &#x6F9;&#x6F0; در ساعت و &#x6F1;&#x66C;&#x6F8;&#x6F0;&#x6F0; در روز</p>
-                            </div>
-
-                            <dl class="kc-plan-features">
-                                <div>
-                                    <dt>اعتبار تولید محتوا</dt>
-                                    <dd>
-                                            <span class="kc-quota" data-pricing-months="1">&#x6F1;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                            <span class="kc-quota" data-pricing-months="3" hidden="hidden">&#x6F4;&#x6F5; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                    </dd>
-                                    <dd class="kc-feature-note"><small>مشترک بین مقاله، خبر و سناریوی اینستاگرام · امکان خرید اعتبار بیشتر</small></dd>
-                                </div>
-                                <div class="kc-plan-feature-linkwatch">
-                                    <dt>لینک‌واچ</dt>
-                                    <dd>
-                                            <span data-pricing-months="1">
-                                                <span class="kc-quota">&#x6F3; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                                    <small>امکان خرید اعتبار بیشتر</small>
-                                            </span>
-                                            <span data-pricing-months="3" hidden="hidden">
-                                                <span class="kc-quota">&#x6F6; &#x627;&#x639;&#x62A;&#x628;&#x627;&#x631;</span>
-                                                    <small>امکان خرید اعتبار بیشتر</small>
-                                            </span>
-                                    </dd>
-                                </div>
-                                    <div>
-                                        <dt>&#x627;&#x62A;&#x635;&#x627;&#x644; &#x628;&#x647; &#x647;&#x648;&#x634; &#x645;&#x635;&#x646;&#x648;&#x639;&#x6CC; (MCP)</dt>
-                                        <dd>
-                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x62F;&#x627;&#x646;&#x644;&#x648;&#x62F; &#x6AF;&#x632;&#x627;&#x631;&#x634; &#x627;&#x6A9;&#x633;&#x644;</dt>
-                                        <dd>
-                                                <span class="kc-included"><i class="fas fa-check" aria-hidden="true"></i> دارد</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x62D;&#x62C;&#x645; &#x62C;&#x633;&#x62A;&#x62C;&#x648; &#x648; &#x633;&#x62E;&#x62A;&#x6CC; &#x6A9;&#x644;&#x645;&#x647;</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                            <dd class="kc-feature-note"><small class="kc-metrics-note">با اشتراک، جستجوی ماهانه نامحدود است. هزینهٔ هر استعلام حجم و سختی از کیف پول کسر می‌شود.</small></dd>
-                                    </div>
-                                    <div>
-                                        <dt>&#x645;&#x627;&#x6CC;&#x646;&#x62F; &#x645;&#x67E;</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                    </div>
-                                    <div>
-                                        <dt>AI Brand Monitor</dt>
-                                        <dd>
-                                                <span class="ds-chip">&#x62E;&#x631;&#x6CC;&#x62F; &#x645;&#x62C;&#x632;&#x627;</span>
-                                        </dd>
-                                    </div>
-                            </dl>
-                        </article>
-                </div>
-
-                <div class="kc-pricing-notes">
-                    <p data-pricing-months="3" hidden>صرفه‌جویی سه‌ماهه نسبت به خرید سه اشتراک یک‌ماهه محاسبه شده است.</p>
-                    <p>مبلغ کش‌بک پس از خرید به موجودی کیف پول اضافه می‌شود.</p>
-                </div>
-
-
-            </div>
-
-            <div class="ds-head kc-pricing-services">
-                <h3>سرویس‌های کیوردچی و مدل پرداخت</h3>
-                <p class="ds-lead">در این بخش با سرویس‌های فعلی آشنا شوید. قیمت‌ها و سهمیه‌های پیشنهادی این پیش‌نمایش را در کارت‌های بالا ببینید.</p>
-                <div class="kc-color-legend" aria-label="کد رنگی مدل‌های پرداخت">
-                    <span class="kc-legend-pill is-sub"><i class="fas fa-circle" aria-hidden="true"></i> اشتراک ماهانه</span>
-                    <span class="kc-legend-pill is-credit"><i class="fas fa-circle" aria-hidden="true"></i> اعتبار ابزار</span>
-                    <span class="kc-legend-pill is-wallet"><i class="fas fa-circle" aria-hidden="true"></i> کیف پول (پرداخت به‌ازای مصرف)</span>
-                </div>
-            </div>
-
-            <!-- بخش معرفی سرویس‌ها (Service Explorer) -->
-            <div class="kc-explorer" id="kcServiceExplorer">
-                <div class="kc-explorer-sidebar" role="tablist" aria-label="فهرست سرویس‌های کیوردچی">
-                    <button type="button" class="kc-exp-tab is-active" role="tab" aria-selected="true" aria-controls="kcServicePanel" data-service-key="keyword-research">
-                        <span class="kc-exp-tab-icon is-sub" aria-hidden="true"><i class="fas fa-search"></i></span>
-                        <span class="kc-exp-tab-text">
-                            <b>تحقیق کلمات کلیدی</b>
-                            <small class="kc-pay-tag is-sub">اشتراک + کیف پول</small>
-                        </span>
-                    </button>
-                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="ai-content">
-                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-pen-nib"></i></span>
-                        <span class="kc-exp-tab-text">
-                            <b>تولید محتوا و مقاله AI</b>
-                            <small class="kc-pay-tag is-credit">اعتبار</small>
-                        </span>
-                    </button>
-                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="instagram-scenario">
-                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-film"></i></span>
-                        <span class="kc-exp-tab-text">
-                            <b>تولید سناریوی اینستاگرام</b>
-                            <small class="kc-pay-tag is-credit">اعتبار مقاله</small>
-                        </span>
-                    </button>
-                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="mindmap">
-                        <span class="kc-exp-tab-icon is-standalone" aria-hidden="true"><i class="fas fa-project-diagram"></i></span>
-                        <span class="kc-exp-tab-text">
-                            <b>نقشه محتوا (Xmind)</b>
-                            <small class="kc-pay-tag is-standalone">سرویس مستقل</small>
-                        </span>
-                    </button>
-                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="linkwatch">
-                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-link"></i></span>
-                        <span class="kc-exp-tab-text">
-                            <b>تحلیل بک‌لینک و لینک‌واچ</b>
-                            <small class="kc-pay-tag is-credit">اعتبار</small>
-                        </span>
-                    </button>
-                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="brand-monitor">
-                        <span class="kc-exp-tab-icon is-standalone" aria-hidden="true"><i class="fas fa-robot"></i></span>
-                        <span class="kc-exp-tab-text">
-                            <b>پایش برند در هوش مصنوعی</b>
-                            <small class="kc-pay-tag is-standalone">سرویس مستقل</small>
-                        </span>
-                    </button>
-                </div>
-
-                <div class="ds-card kc-explorer-panel" id="kcServicePanel" role="tabpanel" tabindex="0">
-                    <!-- محتوای پیش‌فرض برای رندر فوری بدون وابستگی به تاخیر اجرا؛ پس از لود از آرایه KC_PRICING_SERVICES همگام و مدیریت می‌شود -->
-                    <div class="kc-exp-head">
-                        <div class="kc-exp-title-wrap">
-                            <span class="kc-exp-panel-icon is-sub" aria-hidden="true"><i class="fas fa-search"></i></span>
-                            <div>
-                                <h3 class="kc-exp-title">تحقیق کلمات کلیدی</h3>
-                                <div class="kc-exp-badges">
-                                    <span class="kc-pay-badge is-sub">اشتراک ماهانه</span>
-                                    <span class="kc-pay-badge is-wallet">حجم و سختی از کیف پول</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="kc-exp-desc">
-                        با ابزار تحقیق کلمات کلیدی کیوردچی می‌توانید بدون محدودیت تعداد جستجو، کلمات کلیدی مرتبط با کسب‌وکار خود را پیدا کنید، آن‌ها را بررسی کنید و خروجی اکسل دریافت کنید.
-                    </p>
-
-                    <div class="kc-exp-cost-box">
-                        <div class="kc-exp-box-title"><i class="fas fa-calculator" aria-hidden="true"></i> نحوه محاسبه هزینه</div>
-                        <p class="kc-exp-cost-main">با تهیه اشتراک تحقیق کلمات کلیدی، جستجو نامحدود می‌شود؛ اما نامحدود بودن جستجو به معنی رایگان بودن اطلاعات تکمیلی کلمات نیست.</p>
-                        <div class="kc-exp-split-note">
-                            <span class="kc-split-pill is-sub"><strong>اشتراک:</strong> جستجوی نامحدود + اکسل + MCP</span>
-                            <span class="kc-split-pill is-wallet"><strong>کیف پول:</strong> استعلام حجم جستجو (Search Volume) و سختی کلمه (KD) به‌ازای هر درخواست</span>
-                        </div>
-                    </div>
-
-                    <div class="kc-exp-notes">
-                        <div class="kc-exp-box-title"><i class="fas fa-list-ul" aria-hidden="true"></i> نکات مهم و محدودیت‌ها</div>
-                        <ul>
-                            <li>امکان جستجو بدون محدودیت تعداد با اشتراک فعال</li>
-                            <li>محدودیت استفاده: حداکثر <strong class="ds-num" dir="ltr">3</strong> جستجو در دقیقه، <strong class="ds-num" dir="ltr">30</strong> جستجو در ساعت و <strong class="ds-num" dir="ltr">300</strong> جستجو در روز</li>
-                            <li>امکان دریافت خروجی اکسل کامل و استفاده از MCP برای اتصال به ابزارهای هوش مصنوعی</li>
-                        </ul>
-                    </div>
-
-                    <div class="kc-exp-gift-box">
-                        <i class="fas fa-gift" aria-hidden="true"></i>
-                        <span>بسته‌های اشتراک شامل <strong>۱۰۰,۰۰۰ تا ۵۰۰,۰۰۰ تومان شارژ هدیه کیف پول</strong> برای استعلام حجم جستجو و سختی کلمه هستند.</span>
-                    </div>
-
-                    <div class="kc-exp-foot">
-                        <a class="kc-exp-guide-link" href="#kcServiceExplorer" data-service-guide="keyword-research" data-kc-title="راهنمای تحقیق کلمات کلیدی" data-kc-info="مسیر راهنمای کامل این سرویس به‌زودی در نسخه نهایی تنظیم می‌شود (Placeholder قابل تنظیم).">
-                            مشاهده راهنمای کامل این سرویس ←
-                        </a>
-                        <a class="kc-exp-plans-jump" href="#kcPricingPlans">مشاهده بسته‌های ترکیبی <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <p class="hm-pricing-free-note">
-                <i class="fas fa-check-circle" aria-hidden="true"></i>
-                ابزارهای عمومی کیوردچی (ترندهای گوگل، دیجی‌کالا، باسلام، ترب، رادار نوسانات گوگل و آنالیز سئوی سایت) همیشه <strong>رایگان</strong> هستند.
-            </p>
-        </div>
-    </section>
+    <!-- Subscription plans and service explorer -->
+    <section class="ds-section ds-section-soft pricing-section" id="Pricing" aria-labelledby="kcPricingTitle">
+        <div class="ds-container">
+            <div class="kc-plans-block" id="kcPricingPlans">
+                <div class="kc-pricing-topbar">
+                    <div class="kc-pricing-heading">
+                        <div class="kc-pricing-kicker">
+                            <span class="ds-mono" dir="ltr">07</span>
+                            <span>بسته‌های اشتراک</span>
+                        </div>
+                        <h2 class="ds-h2" id="kcPricingTitle">بسته‌های <span class="colored-text">اشتراک کیوردچی</span></h2>
+                        <p class="kc-pricing-sub">هر سه بسته شامل تحقیق کلمه کلیدی نامحدود، خروجی اکسل، اتصال MCP و ارتقا با کسر روزهای باقی‌مانده است.</p>
+                    </div>
+
+                    <fieldset class="kc-period-switch" aria-label="انتخاب دوره اشتراک">
+                        <legend class="visually-hidden">دوره اشتراک</legend>
+                        <label>
+                            <input class="visually-hidden" type="radio" name="kc-billing-period" value="1"
+                                   checked="checked" aria-controls="kcPlanCards kcCompareTable" />
+                            <span>اشتراک یک‌ماهه</span>
+                        </label>
+                        <label>
+                            <input class="visually-hidden" type="radio" name="kc-billing-period" value="3"
+                                   aria-controls="kcPlanCards kcCompareTable" />
+                            <span>اشتراک سه‌ماهه <em class="kc-period-save">به‌صرفه‌تر</em></span>
+                        </label>
+                    </fieldset>
+                    <span class="visually-hidden" data-pricing-status role="status"></span>
+                </div>
+
+                <div class="kc-plan-grid" id="kcPlanCards">
+                    <!-- Plan 1: Starter -->
+                    <article class="kc-plan" aria-labelledby="kc-plan-starter">
+                        <header class="kc-plan-header">
+                            <div class="kc-plan-top">
+                                <h3 class="kc-plan-name" id="kc-plan-starter">استارتر</h3>
+                                <span class="kc-plan-users">۱ کاربر هم‌زمان</span>
+                            </div>
+                            <p class="kc-plan-fit">مناسب فریلنسرها و پروژه‌های فردی</p>
+
+                            <div class="kc-plan-offer" data-pricing-months="1">
+                                <div class="kc-plan-price">
+                                    <bdi>۲۰۰٬۰۰۰</bdi>
+                                    <span class="kc-plan-unit">تومان</span>
+                                </div>
+                                <div class="kc-plan-term">
+                                    <span>برای یک ماه</span>
+                                </div>
+                                <button type="button" class="ds-btn ds-btn-ghost kc-plan-cta"
+                                        data-kc-title="بسته استارتر · اشتراک یک‌ماهه"
+                                        data-kc-info="مبلغ این بسته برای یک ماه برابر با ۲۰۰٬۰۰۰ تومان است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                    انتخاب استارتر <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
+                                <div class="kc-plan-price">
+                                    <bdi>۵۵۰٬۰۰۰</bdi>
+                                    <span class="kc-plan-unit">تومان</span>
+                                </div>
+                                <div class="kc-plan-term">
+                                    <span>برای سه ماه</span>
+                                    <span class="kc-save-note">۵۰٬۰۰۰ تومان صرفه‌جویی</span>
+                                </div>
+                                <button type="button" class="ds-btn ds-btn-ghost kc-plan-cta"
+                                        data-kc-title="بسته استارتر · اشتراک سه‌ماهه"
+                                        data-kc-info="مبلغ این بسته برای سه ماه برابر با ۵۵۰٬۰۰۰ تومان است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                    انتخاب استارتر <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </header>
+
+                        <dl class="kc-plan-specs">
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>تحقیق کلمه کلیدی</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="جزئیات سقف جستجوی استارتر" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">سقف جستجو: حداکثر ۲ در دقیقه، ۲۰ در ساعت و ۳۰۰ در روز. شامل خروجی اکسل و اتصال به هوش مصنوعی (MCP).</span>
+                                    </span>
+                                </dt>
+                                <dd class="kc-val-ok"><i class="fas fa-check" aria-hidden="true"></i> نامحدود</dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>اعتبار تولید محتوا</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح اعتبار تولید محتوا" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">مشترک بین مقاله، خبر و سناریوی اینستاگرام. هر زمان نیاز داشتید می‌توانید اعتبار بیشتر بخرید.</span>
+                                    </span>
+                                </dt>
+                                <dd>
+                                    <span data-pricing-months="1">۳ اعتبار</span>
+                                    <span data-pricing-months="3" hidden="hidden">۱۰ اعتبار</span>
+                                </dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>لینک‌واچ</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح لینک‌واچ" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">پایش و تحلیل بک‌لینک‌ها؛ در بسته استارتر به‌صورت مجزا قابل خرید است.</span>
+                                    </span>
+                                </dt>
+                                <dd class="kc-val-muted">خرید مجزا</dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>کش‌بک کیف پول</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح کش‌بک کیف پول" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">شارژ هدیه کیف پول برای استعلام حجم جستجو و سختی کلمه (در بسته‌های دوکاربره و سه‌کاربره).</span>
+                                    </span>
+                                </dt>
+                                <dd class="kc-val-muted">ندارد</dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt><span>پشتیبانی</span></dt>
+                                <dd>تیکتی</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <!-- Plan 2: Duo (Recommended) -->
+                    <article class="kc-plan kc-plan-recommended" aria-labelledby="kc-plan-duo">
+                        <header class="kc-plan-header">
+                            <div class="kc-plan-top">
+                                <h3 class="kc-plan-name" id="kc-plan-duo">دو کاربره</h3>
+                                <span class="kc-plan-users"><span class="kc-plan-pick-tag">پیشنهاد کیوردچی</span><span aria-hidden="true">·</span><span>۲ کاربر</span></span>
+                            </div>
+                            <p class="kc-plan-fit">بهترین تعادل برای تیم‌های محتوا و کارشناسان سئو</p>
+
+                            <div class="kc-plan-offer" data-pricing-months="1">
+                                <div class="kc-plan-price">
+                                    <bdi>۶۰۰٬۰۰۰</bdi>
+                                    <span class="kc-plan-unit">تومان</span>
+                                </div>
+                                <div class="kc-plan-term">
+                                    <span>برای یک ماه</span>
+                                </div>
+                                <button type="button" class="ds-btn ds-btn-primary kc-plan-cta"
+                                        data-kc-title="بسته دو کاربره · اشتراک یک‌ماهه"
+                                        data-kc-info="مبلغ این بسته برای یک ماه برابر با ۶۰۰٬۰۰۰ تومان است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                    انتخاب دو کاربره <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
+                                <div class="kc-plan-price">
+                                    <bdi>۱٬۵۰۰٬۰۰۰</bdi>
+                                    <span class="kc-plan-unit">تومان</span>
+                                </div>
+                                <div class="kc-plan-term">
+                                    <span>برای سه ماه</span>
+                                    <span class="kc-save-note">۳۰۰٬۰۰۰ تومان صرفه‌جویی</span>
+                                </div>
+                                <button type="button" class="ds-btn ds-btn-primary kc-plan-cta"
+                                        data-kc-title="بسته دو کاربره · اشتراک سه‌ماهه"
+                                        data-kc-info="مبلغ این بسته برای سه ماه برابر با ۱٬۵۰۰٬۰۰۰ تومان است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                    انتخاب دو کاربره <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </header>
+
+                        <dl class="kc-plan-specs">
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>تحقیق کلمه کلیدی</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="جزئیات سقف جستجوی دو کاربره" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">سقف جستجو: حداکثر ۳ در دقیقه، ۳۰ در ساعت و ۶۰۰ در روز. شامل خروجی اکسل و اتصال به هوش مصنوعی (MCP).</span>
+                                    </span>
+                                </dt>
+                                <dd class="kc-val-ok"><i class="fas fa-check" aria-hidden="true"></i> نامحدود</dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>اعتبار تولید محتوا</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح اعتبار تولید محتوا" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">مشترک بین مقاله، خبر و سناریوی اینستاگرام. هر زمان نیاز داشتید می‌توانید اعتبار بیشتر بخرید.</span>
+                                    </span>
+                                </dt>
+                                <dd>
+                                    <span data-pricing-months="1">۵ اعتبار</span>
+                                    <span data-pricing-months="3" hidden="hidden">۱۵ اعتبار</span>
+                                </dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>لینک‌واچ</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح لینک‌واچ" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">پایش و تحلیل بک‌لینک‌ها به همراه امکان خرید اعتبار بیشتر در پنل کاربری.</span>
+                                    </span>
+                                </dt>
+                                <dd>
+                                    <span data-pricing-months="1">۱ اعتبار</span>
+                                    <span data-pricing-months="3" hidden="hidden">۲ اعتبار</span>
+                                </dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>کش‌بک کیف پول</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح کش‌بک کیف پول" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">پس از خرید بلافاصله به کیف پول واریز می‌شود؛ قابل استفاده برای استعلام حجم جستجو و سختی کلمه (KD).</span>
+                                    </span>
+                                </dt>
+                                <dd class="kc-val-cashback">
+                                    <span data-pricing-months="1">۱۰۰٬۰۰۰ تومان</span>
+                                    <span data-pricing-months="3" hidden="hidden">۳۰۰٬۰۰۰ تومان</span>
+                                </dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt><span>پشتیبانی</span></dt>
+                                <dd>۲۴ ساعته</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <!-- Plan 3: Trio -->
+                    <article class="kc-plan" aria-labelledby="kc-plan-trio">
+                        <header class="kc-plan-header">
+                            <div class="kc-plan-top">
+                                <h3 class="kc-plan-name" id="kc-plan-trio">سه کاربره</h3>
+                                <span class="kc-plan-users">۳ کاربر هم‌زمان</span>
+                            </div>
+                            <p class="kc-plan-fit">مناسب آژانس‌های دیجیتال مارکتینگ و تیم‌های پرجستجو</p>
+
+                            <div class="kc-plan-offer" data-pricing-months="1">
+                                <div class="kc-plan-price">
+                                    <bdi>۱٬۲۰۰٬۰۰۰</bdi>
+                                    <span class="kc-plan-unit">تومان</span>
+                                </div>
+                                <div class="kc-plan-term">
+                                    <span>برای یک ماه</span>
+                                </div>
+                                <button type="button" class="ds-btn ds-btn-ghost kc-plan-cta"
+                                        data-kc-title="بسته سه کاربره · اشتراک یک‌ماهه"
+                                        data-kc-info="مبلغ این بسته برای یک ماه برابر با ۱٬۲۰۰٬۰۰۰ تومان است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                    انتخاب سه کاربره <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="kc-plan-offer" data-pricing-months="3" hidden="hidden">
+                                <div class="kc-plan-price">
+                                    <bdi>۲٬۹۰۰٬۰۰۰</bdi>
+                                    <span class="kc-plan-unit">تومان</span>
+                                </div>
+                                <div class="kc-plan-term">
+                                    <span>برای سه ماه</span>
+                                    <span class="kc-save-note">۷۰۰٬۰۰۰ تومان صرفه‌جویی</span>
+                                </div>
+                                <button type="button" class="ds-btn ds-btn-ghost kc-plan-cta"
+                                        data-kc-title="بسته سه کاربره · اشتراک سه‌ماهه"
+                                        data-kc-info="مبلغ این بسته برای سه ماه برابر با ۲٬۹۰۰٬۰۰۰ تومان است. خرید بسته در نسخهٔ اصلی انجام می‌شود.">
+                                    انتخاب سه کاربره <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </header>
+
+                        <dl class="kc-plan-specs">
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>تحقیق کلمه کلیدی</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="جزئیات سقف جستجوی سه کاربره" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">سقف جستجو: حداکثر ۹ در دقیقه، ۹۰ در ساعت و ۱٬۸۰۰ در روز. شامل خروجی اکسل و اتصال به هوش مصنوعی (MCP).</span>
+                                    </span>
+                                </dt>
+                                <dd class="kc-val-ok"><i class="fas fa-check" aria-hidden="true"></i> نامحدود</dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>اعتبار تولید محتوا</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح اعتبار تولید محتوا" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">مشترک بین مقاله، خبر و سناریوی اینستاگرام. هر زمان نیاز داشتید می‌توانید اعتبار بیشتر بخرید.</span>
+                                    </span>
+                                </dt>
+                                <dd>
+                                    <span data-pricing-months="1">۱۵ اعتبار</span>
+                                    <span data-pricing-months="3" hidden="hidden">۴۵ اعتبار</span>
+                                </dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>لینک‌واچ</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح لینک‌واچ" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">پایش و تحلیل بک‌لینک‌ها به همراه امکان خرید اعتبار بیشتر در پنل کاربری.</span>
+                                    </span>
+                                </dt>
+                                <dd>
+                                    <span data-pricing-months="1">۳ اعتبار</span>
+                                    <span data-pricing-months="3" hidden="hidden">۶ اعتبار</span>
+                                </dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt>
+                                    <span>کش‌بک کیف پول</span>
+                                    <span class="kc-help">
+                                        <button type="button" class="kc-help-btn" aria-label="توضیح کش‌بک کیف پول" aria-expanded="false">؟</button>
+                                        <span class="kc-help-pop" role="tooltip">پس از خرید بلافاصله به کیف پول واریز می‌شود؛ قابل استفاده برای استعلام حجم جستجو و سختی کلمه (KD).</span>
+                                    </span>
+                                </dt>
+                                <dd class="kc-val-cashback">
+                                    <span data-pricing-months="1">۱۰۰٬۰۰۰ تومان</span>
+                                    <span data-pricing-months="3" hidden="hidden">۳۰۰٬۰۰۰ تومان</span>
+                                </dd>
+                            </div>
+
+                            <div class="kc-spec-row">
+                                <dt><span>پشتیبانی</span></dt>
+                                <dd>۲۴ ساعته</dd>
+                            </div>
+                        </dl>
+                    </article>
+                </div>
+
+                <!-- Slim bottom utility bar: 3-day free trial + Add-ons help + Full compare toggle -->
+                <div class="kc-pricing-bar">
+                    <div class="kc-trial-inline">
+                        <span><strong>۳ روز تست رایگان</strong> — قبل از خرید، ابزارها را امتحان کنید.</span>
+                        <button type="button" class="kc-trial-link"
+                                data-kc-title="اشتراک آزمایشی سه‌روزه"
+                                data-kc-info="با ثبت‌نام، سه روز به امکانات پریمیوم تحقیق کلمات کلیدی دسترسی دارید. فعال‌سازی این هدیه در نسخهٔ اصلی انجام می‌شود.">
+                            شروع رایگان <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="kc-bar-actions">
+                        <span class="kc-addons-hint">
+                            <span>سرویس‌های مجزا</span>
+                            <span class="kc-help">
+                                <button type="button" class="kc-help-btn" aria-label="توضیح سرویس‌های قابل خرید مجزا" aria-expanded="false">؟</button>
+                                <span class="kc-help-pop" role="tooltip">حجم جستجو و سختی کلمه (از کیف پول)، مایند مپ (Xmind) و AI Brand Monitor به‌صورت مجزا قابل خرید هستند. ابزارهای عمومی (ترندها، رادار گوگل و آنالیز سایت) همیشه رایگان‌اند.</span>
+                            </span>
+                        </span>
+
+                        <button type="button" class="kc-compare-btn" id="kcCompareToggle" aria-expanded="false" aria-controls="kcComparePanel">
+                            <i class="fas fa-table" aria-hidden="true"></i>
+                            <span>مقایسهٔ کامل ویژگی‌ها</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Collapsible full comparison table -->
+                <div class="hm-compare-wrap" id="kcComparePanel" hidden="hidden">
+                    <div class="ds-card hm-compare-card">
+                        <div class="hm-compare-scroll" tabindex="0" role="region" aria-label="جدول مقایسه بسته‌ها">
+                            <table class="hm-compare-table" id="kcCompareTable">
+                                <caption class="visually-hidden">مقایسهٔ امکانات و مبالغ بسته‌ها در دورهٔ انتخاب‌شده</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ویژگی</th>
+                                        <th scope="col">استارتر</th>
+                                        <th scope="col" class="is-best-col">دو کاربره</th>
+                                        <th scope="col">سه کاربره</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-pricing-months="1">
+                                    <tr>
+                                        <th scope="row">قیمت اشتراک یک‌ماهه</th>
+                                        <td>۲۰۰٬۰۰۰ تومان</td>
+                                        <td class="is-best-col">۶۰۰٬۰۰۰ تومان</td>
+                                        <td>۱٬۲۰۰٬۰۰۰ تومان</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">کاربر هم‌زمان</th>
+                                        <td>۱</td>
+                                        <td class="is-best-col">۲</td>
+                                        <td>۳</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">سقف جستجو (دقیقه / ساعت / روز)</th>
+                                        <td>۲ / ۲۰ / ۳۰۰</td>
+                                        <td class="is-best-col">۳ / ۳۰ / ۶۰۰</td>
+                                        <td>۹ / ۹۰ / ۱٬۸۰۰</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">کش‌بک به کیف پول</th>
+                                        <td class="kc-td-muted">ندارد</td>
+                                        <td class="is-best-col kc-td-ok">۱۰۰٬۰۰۰ تومان</td>
+                                        <td class="kc-td-ok">۱۰۰٬۰۰۰ تومان</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">اعتبار مشترک تولید محتوا، خبر و سناریو</th>
+                                        <td>۳ اعتبار</td>
+                                        <td class="is-best-col">۵ اعتبار</td>
+                                        <td>۱۵ اعتبار</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">لینک‌واچ</th>
+                                        <td class="kc-td-muted">خرید مجزا</td>
+                                        <td class="is-best-col">۱ اعتبار</td>
+                                        <td>۳ اعتبار</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">پشتیبانی</th>
+                                        <td>تیکتی</td>
+                                        <td class="is-best-col">۲۴ ساعته</td>
+                                        <td>۲۴ ساعته</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">اتصال به هوش مصنوعی (MCP) و خروجی اکسل</th>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="is-best-col kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">ارتقا با کسر روزهای باقی‌مانده</th>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="is-best-col kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">حجم و سختی کلمه، مایند مپ، AI Brand Monitor</th>
+                                        <td class="kc-td-muted">خرید مجزا</td>
+                                        <td class="is-best-col kc-td-muted">خرید مجزا</td>
+                                        <td class="kc-td-muted">خرید مجزا</td>
+                                    </tr>
+                                </tbody>
+                                <tbody data-pricing-months="3" hidden="hidden">
+                                    <tr>
+                                        <th scope="row">قیمت اشتراک سه‌ماهه</th>
+                                        <td>۵۵۰٬۰۰۰ تومان</td>
+                                        <td class="is-best-col">۱٬۵۰۰٬۰۰۰ تومان</td>
+                                        <td>۲٬۹۰۰٬۰۰۰ تومان</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">صرفه‌جویی سه‌ماهه</th>
+                                        <td class="kc-td-ok">۵۰٬۰۰۰ تومان</td>
+                                        <td class="is-best-col kc-td-ok">۳۰۰٬۰۰۰ تومان</td>
+                                        <td class="kc-td-ok">۷۰۰٬۰۰۰ تومان</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">کاربر هم‌زمان</th>
+                                        <td>۱</td>
+                                        <td class="is-best-col">۲</td>
+                                        <td>۳</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">سقف جستجو (دقیقه / ساعت / روز)</th>
+                                        <td>۲ / ۲۰ / ۳۰۰</td>
+                                        <td class="is-best-col">۳ / ۳۰ / ۶۰۰</td>
+                                        <td>۹ / ۹۰ / ۱٬۸۰۰</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">کش‌بک به کیف پول</th>
+                                        <td class="kc-td-muted">ندارد</td>
+                                        <td class="is-best-col kc-td-ok">۳۰۰٬۰۰۰ تومان</td>
+                                        <td class="kc-td-ok">۳۰۰٬۰۰۰ تومان</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">اعتبار مشترک تولید محتوا، خبر و سناریو</th>
+                                        <td>۱۰ اعتبار</td>
+                                        <td class="is-best-col">۱۵ اعتبار</td>
+                                        <td>۴۵ اعتبار</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">لینک‌واچ</th>
+                                        <td class="kc-td-muted">خرید مجزا</td>
+                                        <td class="is-best-col">۲ اعتبار</td>
+                                        <td>۶ اعتبار</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">پشتیبانی</th>
+                                        <td>تیکتی</td>
+                                        <td class="is-best-col">۲۴ ساعته</td>
+                                        <td>۲۴ ساعته</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">اتصال به هوش مصنوعی (MCP) و خروجی اکسل</th>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="is-best-col kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">ارتقا با کسر روزهای باقی‌مانده</th>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="is-best-col kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                        <td class="kc-td-ok"><i class="fas fa-check" aria-hidden="true"></i> دارد</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">حجم و سختی کلمه، مایند مپ، AI Brand Monitor</th>
+                                        <td class="kc-td-muted">خرید مجزا</td>
+                                        <td class="is-best-col kc-td-muted">خرید مجزا</td>
+                                        <td class="kc-td-muted">خرید مجزا</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kc-pricing-services">
+                <h3>جزئیات سرویس‌ها و نحوهٔ محاسبهٔ هزینه</h3>
+                <p class="ds-lead">هر سرویس را انتخاب کنید تا مدل پرداخت (اشتراک، اعتبار یا کیف پول) و نکات مصرف آن را ببینید.</p>
+            </div>
+
+            <!-- بخش معرفی سرویس‌ها (Service Explorer) -->
+            <div class="kc-explorer" id="kcServiceExplorer">
+                <div class="kc-explorer-sidebar" role="tablist" aria-label="فهرست سرویس‌های کیوردچی">
+                    <button type="button" class="kc-exp-tab is-active" role="tab" aria-selected="true" aria-controls="kcServicePanel" data-service-key="keyword-research">
+                        <span class="kc-exp-tab-icon is-sub" aria-hidden="true"><i class="fas fa-search"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تحقیق کلمات کلیدی</b>
+                            <small class="kc-pay-tag is-sub">اشتراک + کیف پول</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="ai-content">
+                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-pen-nib"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تولید محتوا و مقاله AI</b>
+                            <small class="kc-pay-tag is-credit">اعتبار</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="instagram-scenario">
+                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-film"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تولید سناریوی اینستاگرام</b>
+                            <small class="kc-pay-tag is-credit">اعتبار مقاله</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="mindmap">
+                        <span class="kc-exp-tab-icon is-standalone" aria-hidden="true"><i class="fas fa-project-diagram"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>نقشه محتوا (Xmind)</b>
+                            <small class="kc-pay-tag is-standalone">سرویس مستقل</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="linkwatch">
+                        <span class="kc-exp-tab-icon is-credit" aria-hidden="true"><i class="fas fa-link"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>تحلیل بک‌لینک و لینک‌واچ</b>
+                            <small class="kc-pay-tag is-credit">اعتبار</small>
+                        </span>
+                    </button>
+                    <button type="button" class="kc-exp-tab" role="tab" aria-selected="false" aria-controls="kcServicePanel" data-service-key="brand-monitor">
+                        <span class="kc-exp-tab-icon is-standalone" aria-hidden="true"><i class="fas fa-robot"></i></span>
+                        <span class="kc-exp-tab-text">
+                            <b>پایش برند در هوش مصنوعی</b>
+                            <small class="kc-pay-tag is-standalone">سرویس مستقل</small>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="ds-card kc-explorer-panel" id="kcServicePanel" role="tabpanel" tabindex="0"></div>
+            </div>
+        </div>
+    </section>
 
     <!-- ==================== SECTION 9: FAQ & NEWSLETTER ==================== -->
     <section class="ds-section hm-news-section newsletter-section" id="Faq">

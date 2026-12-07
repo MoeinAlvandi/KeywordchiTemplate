@@ -492,59 +492,61 @@
         var html = [];
         html.push('<div class="kc-exp-head"><div class="kc-exp-title-wrap">');
         html.push('<span class="kc-exp-panel-icon ' + esc(svc.tone) + '" aria-hidden="true"><i class="' + esc(svc.icon) + '"></i></span>');
-        html.push('<div><h3 class="kc-exp-title">' + esc(svc.title) + '</h3><div class="kc-exp-badges">');
-        svc.badges.forEach(function (b) {
-            html.push('<span class="kc-pay-badge ' + esc(b.tone) + '">' + esc(b.text) + '</span>');
+        html.push('<div class="kc-exp-title-group"><h3 class="kc-exp-title">' + esc(svc.title) + '</h3>');
+        html.push('<div class="kc-exp-meta">');
+        svc.badges.forEach(function (b, idx) {
+            if (idx > 0) html.push('<span class="kc-exp-sep" aria-hidden="true">·</span>');
+            html.push('<span class="kc-exp-tag ' + esc(b.tone) + '">' + esc(b.text) + '</span>');
         });
         html.push('</div></div></div></div>');
 
         html.push('<p class="kc-exp-desc">' + esc(svc.description) + '</p>');
 
-        html.push('<div class="kc-exp-cost-box">');
-        html.push('<div class="kc-exp-box-title"><i class="fas fa-calculator" aria-hidden="true"></i> ' + esc(svc.costTitle) + '</div>');
+        html.push('<div class="kc-exp-section">');
+        html.push('<h4 class="kc-exp-sec-label">' + esc(svc.costTitle) + '</h4>');
         if (svc.priceHighlight) {
             html.push('<div class="kc-exp-price-row">');
             html.push('<span class="kc-exp-price-tag ds-num" dir="ltr">' + esc(svc.priceHighlight) + '</span>');
-            if (svc.priceMeta) html.push('<span class="ds-chip">' + esc(svc.priceMeta) + '</span>');
+            if (svc.priceMeta) html.push('<span class="kc-exp-price-meta">' + esc(svc.priceMeta) + '</span>');
             html.push('</div>');
         }
         html.push('<p class="kc-exp-cost-main">' + esc(svc.costSummary) + '</p>');
 
         if (svc.splitPills && svc.splitPills.length) {
-            html.push('<div class="kc-exp-split-note">');
+            html.push('<dl class="kc-exp-split-list">');
             svc.splitPills.forEach(function (sp) {
-                html.push('<span class="kc-split-pill ' + esc(sp.tone) + '"><strong>' + esc(sp.label) + '</strong> ' + esc(sp.text) + '</span>');
+                html.push('<div class="kc-split-row ' + esc(sp.tone) + '"><dt>' + esc(sp.label.replace(/:$/, '')) + '</dt><dd>' + esc(sp.text) + '</dd></div>');
             });
-            html.push('</div>');
+            html.push('</dl>');
         }
 
         if (svc.creditFlow && svc.creditFlow.length) {
-            html.push('<div class="kc-credit-flow" aria-label="رابطه مصرف اعتبار">');
+            html.push('<p class="kc-credit-line" aria-label="رابطه مصرف اعتبار">');
             svc.creditFlow.forEach(function (node, idx) {
-                html.push('<span class="kc-credit-node' + (idx === 0 ? ' is-source' : '') + '">' + esc(node) + '</span>');
+                html.push('<span' + (idx === 0 ? ' class="is-source"' : '') + '>' + esc(node) + '</span>');
                 if (idx < svc.creditFlow.length - 1) {
                     html.push('<span class="kc-credit-op" aria-hidden="true">←</span>');
                 }
             });
-            html.push('</div>');
+            html.push('</p>');
         }
         html.push('</div>');
 
-        html.push('<div class="kc-exp-notes"><div class="kc-exp-box-title"><i class="fas fa-list-ul" aria-hidden="true"></i> نکات مهم و محدودیت‌ها</div><ul>');
+        html.push('<div class="kc-exp-section kc-exp-notes"><h4 class="kc-exp-sec-label">نکات و محدودیت‌ها</h4><ul>');
         svc.notes.forEach(function (n) {
             html.push('<li>' + esc(n) + '</li>');
         });
         html.push('</ul></div>');
 
         if (svc.gift) {
-            html.push('<div class="kc-exp-gift-box"><i class="fas fa-gift" aria-hidden="true"></i><span>' + esc(svc.gift) + '</span></div>');
+            html.push('<p class="kc-exp-gift-line"><strong>هدیه در بسته‌ها:</strong> ' + esc(svc.gift) + '</p>');
         }
 
         var href = svc.guideUrl ? esc(svc.guideUrl) : '#kcServiceExplorer';
         var infoAttr = svc.guideUrl ? '' : ' data-kc-title="' + esc('راهنمای ' + svc.title) + '" data-kc-info="' + esc(svc.guidePlaceholder) + '"';
         html.push('<div class="kc-exp-foot">');
         html.push('<a class="kc-exp-guide-link" href="' + href + '" data-service-guide="' + esc(svc.key) + '"' + infoAttr + '>مشاهده راهنمای کامل این سرویس ←</a>');
-        html.push('<a class="kc-exp-plans-jump" href="#kcPricingPlans">مشاهده بسته‌های ترکیبی <i class="fas fa-arrow-up" aria-hidden="true"></i></a>');
+        html.push('<a class="kc-exp-plans-jump" href="#kcPricingPlans">مشاهده بسته‌های اشتراک <i class="fas fa-arrow-up" aria-hidden="true"></i></a>');
         html.push('</div>');
         return html.join('');
     }
@@ -608,28 +610,100 @@
         selectService('keyword-research', false);
     }
 
+    function initHelpTooltips(scope) {
+        var tips = Array.from((scope || document).querySelectorAll('.kc-help'));
+        if (!tips.length) return;
+
+        function closeAll(except) {
+            tips.forEach(function (wrap) {
+                if (wrap === except) return;
+                wrap.classList.remove('is-open');
+                var btn = wrap.querySelector('.kc-help-btn');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        function clampPosition(wrap) {
+            var pop = wrap.querySelector('.kc-help-pop');
+            if (!pop) return;
+            wrap.classList.remove('is-flip-start', 'is-flip-end');
+            var rect = pop.getBoundingClientRect();
+            if (rect.left < 12) {
+                wrap.classList.add('is-flip-end');
+            } else if (rect.right > window.innerWidth - 12) {
+                wrap.classList.add('is-flip-start');
+            }
+        }
+
+        tips.forEach(function (wrap) {
+            var btn = wrap.querySelector('.kc-help-btn');
+            if (!btn) return;
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var willOpen = !wrap.classList.contains('is-open');
+                closeAll(wrap);
+                wrap.classList.toggle('is-open', willOpen);
+                btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                if (willOpen) clampPosition(wrap);
+            });
+            wrap.addEventListener('mouseenter', function () {
+                clampPosition(wrap);
+            });
+            btn.addEventListener('focus', function () {
+                clampPosition(wrap);
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.kc-help')) closeAll(null);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAll(null);
+        });
+    }
+
     function initPricing() {
         initServiceExplorer();
+
+        var pricingSection = document.getElementById('Pricing');
+        initHelpTooltips(pricingSection);
 
         var plans = document.getElementById('kcPricingPlans');
         if (!plans) return;
 
         var switcher = plans.querySelector('.kc-period-switch');
-        if (!switcher) return;
-        var periodContent = plans.querySelectorAll('[data-pricing-months]');
-        var status = plans.querySelector('[data-pricing-status]');
+        if (switcher) {
+            var periodContent = plans.querySelectorAll('[data-pricing-months]');
+            var status = plans.querySelector('[data-pricing-status]');
 
-        function showPeriod(option) {
-            periodContent.forEach(function (item) {
-                item.hidden = item.dataset.pricingMonths !== option.value;
+            function showPeriod(option) {
+                if (!option) return;
+                periodContent.forEach(function (item) {
+                    item.hidden = item.dataset.pricingMonths !== option.value;
+                });
+            }
+
+            switcher.addEventListener('change', function (event) {
+                showPeriod(event.target);
+                if (status && event.target.labels && event.target.labels[0]) {
+                    status.textContent = 'قیمت و سهمیه بسته‌ها برای ' + event.target.labels[0].textContent.trim() + ' به‌روز شد.';
+                }
             });
+            showPeriod(switcher.querySelector('input:checked'));
         }
 
-        switcher.addEventListener('change', function (event) {
-            showPeriod(event.target);
-            status.textContent = 'قیمت و سهمیه بسته‌ها برای ' + event.target.labels[0].textContent.trim() + ' به‌روز شد.';
-        });
-        showPeriod(switcher.querySelector('input:checked'));
+        var compareBtn = document.getElementById('kcCompareToggle');
+        var comparePanel = document.getElementById('kcComparePanel');
+        if (compareBtn && comparePanel) {
+            compareBtn.addEventListener('click', function () {
+                var open = comparePanel.hidden;
+                comparePanel.hidden = !open;
+                compareBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                compareBtn.classList.toggle('is-open', open);
+            });
+        }
     }
 
     // ---------- prototype feedback for forms & interactive cards ----------

@@ -1,0 +1,8 @@
+{
+  "name": "نمونه اولیه بازطراحی کیوردچی",
+  "description": "نمونه اولیه بصری بازطراحی صفحه اصلی کیوردچی: تحقیق کلمات کلیدی فارسی، پایش بک‌لینک لینک‌واچ، AI برند مانیتور، تولید محتوای هوشمند و اتصال MCP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
